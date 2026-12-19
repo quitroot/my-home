@@ -130,7 +130,7 @@ body.is-admin .card.admin-only-card{display:flex}
 
 /* Tasks editor */
 .task-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
-.emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:8px;margin-bottom:12px;max-height:150px;overflow-y:auto}
+.emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:8px;margin-bottom:12px;max-height:180px;overflow-y:auto}
 .emoji-opt{border:2px solid transparent;background:var(--surface);border-radius:10px;font-size:22px;padding:5px 0;cursor:pointer;line-height:1.1}
 .emoji-opt:hover{border-color:#93c5fd;background:#eff6ff}
 .emoji-opt.sel{border-color:#f59e0b;background:#fef3c7}
@@ -326,26 +326,39 @@ var EMOJI_CHOICES = [
   '🧹','🗑️','🍽️','🧺','👕','🛏️','🧸','📚','✏️','🎒','🐶','🐱',
   '🪴','🚿','🪥','🍎','🥗','🥛','⏰','🚲','⚽','🧩','🎨','🎵',
   '⭐','🌟','🏆','💎','🔥','✅','💪','🙏','🛒','📦','🧽','🪟',
-  '🚗','🐕','🌱','🧤','👟','🧥','🧃','🍳','🧊','🕯️','📌','🎯'
+  '🚗','🐕','🌱','🧤','👟','🧥','🧃','🍳','🧊','🕯️','📌','🎯',
+  '🫧','🧻','🧦','🍽','🧸','📖','🖍️','📐','🧮','🎹','🎸','🥁',
+  '🏀','🎾','🛹','🛴','🧩','🎲','🏅','🥇','🌈','☀️','🌙','⚡',
+  '🥗','🥦','🥕','🍌','🍇','🍓','🥪','🍲','💧','🛌','🪞','🚪'
 ];
 
-var COLORS = ['#3b82f6','#10b981','#8b5cf6','#f59e0b','#ec4899','#06b6d4','#ef4444'];
+var COLORS = ['#3b82f6','#10b981','#8b5cf6','#f59e0b','#ec4899','#06b6d4','#ef4444','#14b8a6','#f97316','#6366f1'];
 var BODY_STYLES = [
   { id: 'round', label: 'עגול' },
   { id: 'tall', label: 'גבוה' },
-  { id: 'chonk', label: 'שמנמן' }
+  { id: 'chonk', label: 'שמנמן' },
+  { id: 'blob', label: 'טיפה' },
+  { id: 'boxy', label: 'קובייתי' },
+  { id: 'pear', label: 'אגס' }
 ];
 var EYE_STYLES = [
   { id: 'cyclops', label: 'עין אחת' },
   { id: 'twin', label: 'שתי עיניים' },
-  { id: 'cool', label: 'משקפיים' }
+  { id: 'cool', label: 'משקפיים' },
+  { id: 'sleepy', label: 'מנומנם' },
+  { id: 'starry', label: 'כוכבים' },
+  { id: 'happy', label: 'שמח' }
 ];
 var HAT_STYLES = [
   { id: 'none', label: 'ללא' },
   { id: 'chef', label: 'שף 👨‍🍳' },
   { id: 'crown', label: 'כתר 👑' },
   { id: 'horns', label: 'קרניים 😈' },
-  { id: 'headphones', label: 'אוזניות 🎧' }
+  { id: 'headphones', label: 'אוזניות 🎧' },
+  { id: 'wizard', label: 'קוסם 🧙' },
+  { id: 'halo', label: 'הילה 😇' },
+  { id: 'cap', label: 'כובע מצחייה 🧢' },
+  { id: 'sprout', label: 'נבט 🌱' }
 ];
 
 var kids = [];
@@ -373,11 +386,20 @@ function renderMonsterSVG(avatar) {
   var eyes = av.eyes || (av.skin === '🌙' ? 'cool' : 'cyclops');
   var hat = av.hat || 'none';
 
-  var bodyPath = body === 'tall'
-    ? 'M30,86 L30,36 C30,20 70,20 70,36 L70,86 C70,92 30,92 30,86 Z'
-    : body === 'chonk'
-      ? 'M18,88 C16,52 24,28 50,28 C76,28 84,52 82,88 Z'
-      : 'M24,88 C22,45 30,26 50,26 C70,26 78,45 76,88 Z';
+  var bodyPath;
+  if (body === 'tall') {
+    bodyPath = 'M30,86 L30,36 C30,20 70,20 70,36 L70,86 C70,92 30,92 30,86 Z';
+  } else if (body === 'chonk') {
+    bodyPath = 'M18,88 C16,52 24,28 50,28 C76,28 84,52 82,88 Z';
+  } else if (body === 'blob') {
+    bodyPath = 'M22,88 C14,68 22,42 40,30 C46,20 54,20 60,30 C78,42 86,68 78,88 Z';
+  } else if (body === 'boxy') {
+    bodyPath = 'M24,88 L24,36 C24,28 32,24 50,24 C68,24 76,28 76,36 L76,88 C76,92 24,92 24,88 Z';
+  } else if (body === 'pear') {
+    bodyPath = 'M20,88 C16,66 30,52 34,34 C36,24 64,24 66,34 C70,52 84,66 80,88 Z';
+  } else {
+    bodyPath = 'M24,88 C22,45 30,26 50,26 C70,26 78,45 76,88 Z';
+  }
 
   var eyesSvg = '';
   if (eyes === 'cyclops') {
@@ -392,6 +414,18 @@ function renderMonsterSVG(avatar) {
       '<rect x="28" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
       '<rect x="53" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
       '<line x1="47" y1="49" x2="53" y2="49" stroke="#0f172a" stroke-width="3"/>';
+  } else if (eyes === 'sleepy') {
+    eyesSvg =
+      '<path d="M31,53 Q39,59 47,53" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M53,53 Q61,59 69,53" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+  } else if (eyes === 'starry') {
+    eyesSvg =
+      '<polygon points="39,43 41.8,49 48,49.5 43.2,53.5 44.7,60 39,56.4 33.3,60 34.8,53.5 30,49.5 36.2,49" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<polygon points="61,43 63.8,49 70,49.5 65.2,53.5 66.7,60 61,56.4 55.3,60 56.8,53.5 52,49.5 58.2,49" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>';
+  } else if (eyes === 'happy') {
+    eyesSvg =
+      '<path d="M31,55 Q39,45 47,55" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M53,55 Q61,45 69,55" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
   } else {
     eyesSvg =
       '<g class="monster-blink">' +
@@ -418,6 +452,21 @@ function renderMonsterSVG(avatar) {
       '<path d="M22,55 C22,22 78,22 78,55" fill="none" stroke="#1e293b" stroke-width="5"/>' +
       '<rect x="15" y="45" width="11" height="22" rx="5" fill="#ef4444"/>' +
       '<rect x="74" y="45" width="11" height="22" rx="5" fill="#ef4444"/>';
+  } else if (hat === 'wizard') {
+    hatSvg =
+      '<polygon points="50,3 24,31 76,31" fill="#4f46e5" stroke="#312e81" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<rect x="20" y="28" width="60" height="6" rx="3" fill="#fbbf24"/>';
+  } else if (hat === 'halo') {
+    hatSvg = '<ellipse cx="50" cy="14" rx="22" ry="5.5" fill="none" stroke="#fde047" stroke-width="4.5"/>';
+  } else if (hat === 'cap') {
+    hatSvg =
+      '<path d="M28,31 C28,16 72,16 72,31 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
+      '<rect x="24" y="28" width="62" height="6" rx="3" fill="#dc2626"/>';
+  } else if (hat === 'sprout') {
+    hatSvg =
+      '<path d="M50,27 L50,15" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M50,18 C40,8 30,13 42,22 Z" fill="#22c55e"/>' +
+      '<path d="M50,18 C60,8 70,13 58,22 Z" fill="#4ade80"/>';
   }
 
   return (
