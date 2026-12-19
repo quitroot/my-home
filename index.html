@@ -3,54 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>הבית שלי</title>
+<title>הבית שלי — ClassDojo</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f3f5f8;color:#1e293b;-webkit-tap-highlight-color:transparent}
-header{background:#fff;padding:14px 20px;border-bottom:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h1{margin:0;font-size:21px}
+:root{
+  --bg:#eef3f8;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --brand:#2563eb;
+  --brand-2:#16a34a;
+  --shadow:0 10px 25px -10px rgba(15,23,42,0.12);
+}
+*{box-sizing:border-box;font-family:"Rubik","Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;overflow-x:hidden;transition:background .25s,color .25s}
+
+/* Header */
+header{background:var(--surface);padding:14px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+h1{margin:0;font-size:22px;display:flex;align-items:center;gap:8px;font-weight:800}
+.cnt-pill{background:#dbeafe;color:#1d4ed8;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:800}
 .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.role-badge{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:bold}
+.role-badge{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .role-badge.admin{background:#dcfce7;color:#166534}
 .role-badge.viewer{background:#e2e8f0;color:#334155}
-.sync-txt{font-size:12px;color:#64748b}
-input,select{padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:16px;min-width:0}
-.btn{background:#3b82f6;color:#fff;border:none;padding:10px 18px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#2563eb}
-.btn-sm{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.btn-sm:hover{background:#e2e8f0}
-.btn-reset{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;padding:22px;max-width:1000px;margin:0 auto}
-.card{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:18px 10px 14px;text-align:center;cursor:pointer;position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.card:hover{border-color:#3b82f6}
+.sync-txt{font-size:12px;color:var(--muted);font-weight:600}
+input,select{padding:10px 12px;border:2px solid var(--border);border-radius:12px;font-size:15px;min-width:0;background:var(--surface);color:var(--text);outline:none;transition:border-color .15s}
+input:focus,select:focus{border-color:var(--brand)}
+.btn{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;padding:10px 18px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(37,99,235,.25);transition:transform .12s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.32)}
+.btn:active{transform:scale(.97)}
+.btn-sm{background:var(--surface-2);color:var(--text);border:1.5px solid var(--border);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn-sm:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.btn-reset{background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+/* Grid & Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:20px;padding:24px;max-width:1080px;margin:0 auto}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 12px 16px;text-align:center;cursor:pointer;position:relative;min-height:185px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px) scale(1.02);border-color:#60a5fa;box-shadow:0 18px 32px -12px rgba(37,99,235,.22)}
+.card:active{transform:scale(.96)}
 .card.readonly{cursor:default}
-.card.readonly:hover{border-color:#e2e8f0}
-.card-plus{background:#f8fafc;border:3px dashed #93c5fd;color:#3b82f6}
-.card-plus:hover{background:#eff6ff;border-color:#2563eb}
-.plus-txt{font-size:15px;font-weight:bold}
-.kid-name{font-weight:bold;font-size:16px;line-height:1.25;word-break:break-word}
-.pts{position:absolute;top:10px;left:10px;background:#22c55e;color:#fff;font-weight:bold;border-radius:50%;min-width:30px;height:30px;padding:0 6px;line-height:30px;font-size:13px}
-.pts.zero{background:#94a3b8}
-.del{position:absolute;top:10px;right:10px;background:#f1f5f9;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;color:#64748b;font-size:12px}
-.ava-emoji{font-size:52px;line-height:1.1;margin:4px 0 8px}
-.panel{background:#fff;max-width:440px;margin:16px auto 0;padding:18px;border-radius:16px;border:2px solid #3b82f6;text-align:center;display:none}
-.panel.wide{max-width:600px;text-align:right}
+.card.readonly:hover{transform:none;border-color:var(--border);box-shadow:var(--shadow)}
+.card-plus{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:3px dashed #60a5fa;color:#2563eb}
+.card-plus:hover{background:#dbeafe;border-color:#2563eb}
+.plus-txt{font-size:15px;font-weight:800;margin-top:6px}
+.kid-name{font-weight:800;font-size:17px;line-height:1.25;word-break:break-word;margin-top:6px}
+.pts{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:900;border-radius:999px;min-width:36px;height:36px;padding:0 8px;line-height:36px;font-size:14px;box-shadow:0 4px 10px rgba(22,163,74,.3)}
+.pts.zero{background:#94a3b8;box-shadow:none}
+.pts.bump{animation:ptsBump .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ptsBump{0%{transform:scale(1)}45%{transform:scale(1.38)}100%{transform:scale(1)}}
+
+.card-tools{position:absolute;top:12px;right:12px;display:flex;gap:5px;z-index:3}
+.tool-btn{background:var(--surface-2);border:1.5px solid var(--border);border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.tool-btn:hover{background:#e2e8f0;color:var(--text);transform:scale(1.08)}
+.tool-btn.del:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+
+/* Monster SVG animation */
+.monster-wrap{width:92px;height:92px;display:flex;align-items:center;justify-content:center;position:relative}
+.monster-svg{width:88px;height:88px;overflow:visible;animation:monsterFloat 3.2s ease-in-out infinite}
+.card:hover .monster-svg{animation:monsterWiggle .65s ease-in-out infinite}
+@keyframes monsterFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes monsterWiggle{0%,100%{transform:rotate(-4deg) scale(1.06)}50%{transform:rotate(4deg) scale(1.08)}}
+.monster-blink{transform-origin:center;animation:eyeBlink 4.5s infinite}
+@keyframes eyeBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+
+/* Floating points bubble */
+.float-delta{position:absolute;top:24%;left:50%;transform:translate(-50%,0);font-weight:900;font-size:24px;padding:4px 12px;border-radius:999px;pointer-events:none;z-index:20;animation:floatUp .95s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.float-delta.pos{background:#22c55e;color:#fff}
+.float-delta.neg{background:#ef4444;color:#fff}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}25%{opacity:1;transform:translate(-50%,-12px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-56px) scale(.95)}}
+
+/* Panels / Modals */
+.panel{background:var(--surface);max-width:480px;margin:18px auto 0;padding:22px;border-radius:24px;border:2px solid #3b82f6;text-align:center;display:none;box-shadow:0 22px 45px -15px rgba(15,23,42,.22);animation:panelIn .24s cubic-bezier(.22,1,.36,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+.panel.wide{max-width:740px;text-align:right}
 .panel.green{border-color:#10b981}
 .panel.slate{border-color:#64748b}
 .panel.purple{border-color:#8b5cf6}
 .panel.amber{border-color:#f59e0b}
-.skin-pick{display:flex;gap:12px;justify-content:center;margin:12px 0}
-.opt{border:3px solid #e2e8f0;border-radius:14px;padding:10px 18px;cursor:pointer;text-align:center;font-size:40px;background:#f8fafc}
-.opt.sel{border-color:#3b82f6;background:#eff6ff}
-.row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.beh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.beh-btn{width:100%;padding:11px 8px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;cursor:pointer;font-weight:bold;font-size:13px;line-height:1.25}
-.beh-btn:hover{border-color:#22c55e;background:#f0fdf4}
-.custom-box{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0;display:flex;gap:8px;justify-content:center;align-items:center}
-.icon-btn{border:2px solid #e2e8f0;background:#f8fafc;border-radius:12px;width:46px;height:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:0.15s;flex-shrink:0}
+.panel-close{float:left;border:none;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;font-weight:bold}
+.panel-close:hover{background:#e2e8f0}
+
+/* Avatar Customizer */
+.customizer-grid{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;margin:14px 0;text-align:right}
+.preview-box{background:var(--surface-2);border:2px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pick-label{font-size:12px;font-weight:800;color:var(--muted);margin:8px 0 5px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.color-dot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}
+.color-dot:hover{transform:scale(1.12)}
+.color-dot.sel{border-color:#0f172a;box-shadow:0 0 0 2px #fff,0 0 0 4px #2563eb}
+.style-chip{padding:6px 11px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.style-chip.sel{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+
+/* ClassDojo-style Behavior Cards Modal */
+.dojo-modal-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid var(--border)}
+.dojo-kid-mini{display:flex;flex-direction:column;align-items:center;min-width:96px;position:relative}
+.dojo-kid-pts{position:absolute;top:-4px;left:4px;background:#16a34a;color:#fff;font-weight:900;font-size:13px;min-width:28px;height:28px;line-height:28px;border-radius:999px;text-align:center}
+.beh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin-top:10px}
+.beh-card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:16px 10px 14px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(15,23,42,.06);transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .18s}
+.beh-card:hover{transform:translateY(-4px) scale(1.03);border-color:#22c55e;background:#f0fdf4}
+.beh-card-pts{position:absolute;top:9px;left:9px;background:#16a34a;color:#fff;font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;direction:ltr}
+.beh-card-ico{font-size:44px;line-height:1.1;filter:drop-shadow(0 6px 8px rgba(15,23,42,.15));transition:transform .2s}
+.beh-card:hover .beh-card-ico{transform:scale(1.15) rotate(-4deg)}
+.beh-card-title{font-weight:800;font-size:13px;text-align:center;line-height:1.25}
+
+.custom-box{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border);display:flex;gap:8px;justify-content:center;align-items:center}
+.icon-btn{border:2px solid var(--border);background:var(--surface-2);border-radius:14px;width:48px;height:46px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
 .icon-btn.plus:hover{border-color:#22c55e;background:#f0fdf4}
 .icon-btn.trash:hover{border-color:#ef4444;background:#fef2f2}
-.msg{margin-top:8px;font-size:13px;min-height:18px}
+.msg{margin-top:8px;font-size:13px;min-height:18px;font-weight:700}
 .err{color:#dc2626}
 .ok{color:#15803d}
 .admin-only{display:none}
@@ -58,99 +119,70 @@ body.is-admin .admin-only{display:inline-block}
 body.is-admin .card.admin-only-card{display:flex}
 .admin-only-card{display:none}
 
-/* הנפשת כניסת ילד חדש */
+/* New kid animation */
 @keyframes kidPopIn{
-  0%{opacity:0;transform:scale(0.65) translateY(18px);box-shadow:0 0 0 0 rgba(59,130,246,0.55)}
-  60%{opacity:1;transform:scale(1.06) translateY(-4px);box-shadow:0 0 0 14px rgba(59,130,246,0)}
-  100%{opacity:1;transform:scale(1) translateY(0);box-shadow:0 0 0 0 rgba(59,130,246,0)}
+  0%{opacity:0;transform:scale(.62) translateY(20px);box-shadow:0 0 0 0 rgba(59,130,246,.55)}
+  60%{opacity:1;transform:scale(1.07) translateY(-5px);box-shadow:0 0 0 16px rgba(59,130,246,0)}
+  100%{opacity:1;transform:scale(1) translateY(0);box-shadow:var(--shadow)}
 }
-.card.kid-enter{animation:kidPopIn 0.7s cubic-bezier(0.22,1,0.36,1) both;border-color:#3b82f6}
-.new-pill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#3b82f6;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:999px;pointer-events:none}
+.card.kid-enter{animation:kidPopIn .75s cubic-bezier(.22,1,.36,1) both;border-color:#3b82f6}
+.new-pill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:10px;font-weight:800;padding:2px 9px;border-radius:999px;pointer-events:none}
 
-/* עריכת משימות ובוחר אימוג'י */
+/* Tasks editor */
 .task-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
-.emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;margin-bottom:12px;max-height:150px;overflow-y:auto}
-.emoji-opt{border:2px solid transparent;background:#fff;border-radius:9px;font-size:21px;padding:5px 0;cursor:pointer;line-height:1.1}
+.emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:8px;margin-bottom:12px;max-height:150px;overflow-y:auto}
+.emoji-opt{border:2px solid transparent;background:var(--surface);border-radius:10px;font-size:22px;padding:5px 0;cursor:pointer;line-height:1.1}
 .emoji-opt:hover{border-color:#93c5fd;background:#eff6ff}
 .emoji-opt.sel{border-color:#f59e0b;background:#fef3c7}
-.task-list{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;max-height:260px;overflow-y:auto}
-.task-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #e2e8f0;gap:8px}
+.task-list{border:1.5px solid var(--border);border-radius:14px;background:var(--surface-2);max-height:260px;overflow-y:auto}
+.task-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);gap:8px}
 .task-row:last-child{border-bottom:none}
-.task-title{font-weight:bold;font-size:14px;flex:1}
-.task-pts-pill{background:#dcfce7;color:#166534;font-weight:bold;font-size:12px;padding:3px 9px;border-radius:999px;direction:ltr}
-.task-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:bold;cursor:pointer}
-.task-del:hover{background:#fecaca}
+.task-title{font-weight:700;font-size:14px;flex:1}
+.task-pts-pill{background:#dcfce7;color:#166534;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;direction:ltr}
+.task-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer}
 
-/* עיצוב היסטוריה */
+/* History */
 .hist-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
-.hist-list{max-height:360px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
-.hist-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #e2e8f0;gap:10px}
+.hist-list{max-height:360px;overflow-y:auto;border:1.5px solid var(--border);border-radius:14px;background:var(--surface-2)}
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);gap:10px}
 .hist-item:last-child{border-bottom:none}
 .hist-info{display:flex;flex-direction:column;gap:3px}
-.hist-main{font-size:14px;font-weight:bold;color:#1e293b}
-.hist-meta{font-size:12px;color:#64748b}
-.hist-delta{font-weight:bold;font-size:14px;padding:4px 9px;border-radius:999px;white-space:nowrap;direction:ltr}
+.hist-main{font-size:14px;font-weight:800}
+.hist-meta{font-size:12px;color:var(--muted)}
+.hist-delta{font-weight:900;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap;direction:ltr}
 .hist-delta.pos{background:#dcfce7;color:#15803d}
 .hist-delta.neg{background:#fee2e2;color:#b91c1c}
 .hist-delta.neu{background:#e2e8f0;color:#334155}
-.hist-empty{text-align:center;padding:24px;color:#64748b;font-size:14px}
+.hist-empty{text-align:center;padding:24px;color:var(--muted);font-size:14px}
 
-/* מצב לילה */
-body.dark-mode{background:#0f172a;color:#e2e8f0}
-body.dark-mode header,
-body.dark-mode .panel,
-body.dark-mode .card,
-body.dark-mode .beh-btn{background:#1e293b;color:#e2e8f0;border-color:#334155}
-body.dark-mode .card.readonly:hover{border-color:#334155}
-body.dark-mode .card-plus{background:#172033;border-color:#3b82f6;color:#93c5fd}
-body.dark-mode .card-plus:hover{background:#1e3a5f}
-body.dark-mode input,
-body.dark-mode select{background:#0f172a;color:#f8fafc;border-color:#475569}
-body.dark-mode .btn-sm,
-body.dark-mode .icon-btn,
-body.dark-mode .del,
-body.dark-mode .opt{background:#334155;color:#f1f5f9;border-color:#475569}
-body.dark-mode .btn-sm:hover{background:#475569}
-body.dark-mode .opt.sel{background:#1d4ed8;border-color:#60a5fa}
-body.dark-mode .sync-txt,
-body.dark-mode .hist-meta,
-body.dark-mode .hist-empty{color:#94a3b8}
+/* Confetti canvas */
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:99}
+
+/* Dark mode */
+body.dark-mode{--bg:#0b1120;--surface:#162033;--surface-2:#0f172a;--text:#f1f5f9;--muted:#94a3b8;--border:#293548;--shadow:0 12px 28px -12px rgba(0,0,0,.55)}
+body.dark-mode .cnt-pill{background:#1e3a8a;color:#93c5fd}
 body.dark-mode .role-badge.viewer{background:#334155;color:#e2e8f0}
-body.dark-mode .hist-list,
-body.dark-mode .task-list,
-body.dark-mode .emoji-picker{background:#0f172a;border-color:#334155}
-body.dark-mode .hist-item,
-body.dark-mode .task-row{border-color:#1e293b}
-body.dark-mode .hist-main{color:#f1f5f9}
-body.dark-mode .emoji-opt{background:#1e293b;color:#f8fafc}
-body.dark-mode .emoji-opt.sel{background:#92400e;border-color:#fbbf24}
-body.dark-mode .custom-box{border-color:#334155}
+body.dark-mode .beh-card:hover{background:#132a22}
+body.dark-mode .style-chip.sel{background:#1e3a8a;color:#bfdbfe}
+body.dark-mode .emoji-opt.sel{background:#78350f;border-color:#fbbf24}
+body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0 0 4px #60a5fa}
 
-@media (max-width: 600px){
-  header{padding:12px 14px;gap:8px}
-  h1{font-size:18px;width:100%}
-  .head-actions{width:100%;justify-content:flex-start;gap:6px}
-  .sync-txt{font-size:11px}
-  .role-badge{padding:4px 9px;font-size:11px}
-  .btn-sm,.btn-reset{padding:7px 10px;font-size:12px}
+@media (max-width:640px){
+  .customizer-grid{grid-template-columns:1fr;text-align:center}
+  .chip-row{justify-content:center}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
-  .card{min-height:126px;padding:14px 8px 12px;border-radius:14px}
-  .ava-emoji{font-size:44px;margin:2px 0 6px}
-  .kid-name,.plus-txt{font-size:14px}
-  .pts{top:8px;left:8px;min-width:26px;height:26px;line-height:26px;font-size:12px}
-  .del{top:8px;right:8px;width:22px;height:22px;font-size:11px}
-  .panel{margin:12px 12px 0;padding:15px;border-radius:14px}
-  .opt{font-size:34px;padding:8px 14px}
-  .beh-grid{grid-template-columns:1fr;gap:7px}
-  .beh-btn{padding:10px;font-size:13px}
+  .card{min-height:152px;padding:14px 8px 12px;border-radius:18px}
+  .monster-wrap,.monster-svg{width:74px;height:74px}
   .emoji-picker{grid-template-columns:repeat(6,1fr)}
 }
 </style>
 </head>
 <body>
 
+<canvas id="confettiCanvas"></canvas>
+
 <header>
-  <h1>🏠 הבית שלי (<span id="cnt">0</span> ילדים)</h1>
+  <h1>🏠 הבית שלי <span class="cnt-pill"><span id="cnt">0</span> ילדים</span></h1>
   <div class="head-actions">
     <span id="syncStatus" class="sync-txt">ממתין לענן</span>
     <span id="roleBadge" class="role-badge viewer">צפייה בלבד</span>
@@ -165,8 +197,8 @@ body.dark-mode .custom-box{border-color:#334155}
 </header>
 
 <div class="panel slate" id="authBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
-  <h3 style="margin:0 0 8px">כניסת מנהל (הורים)</h3>
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <h3 style="margin:0 0 10px">כניסת מנהל (הורים)</h3>
   <div class="row">
     <input type="password" id="loginWriteKeyIn" placeholder="הזן מפתח כתיבה (Write Key)..." style="flex:1;text-align:center" onkeypress="if(event.key==='Enter') loginAdmin()">
     <button type="button" class="btn" onclick="loginAdmin()">כניסה</button>
@@ -175,8 +207,8 @@ body.dark-mode .custom-box{border-color:#334155}
 </div>
 
 <div class="panel slate" id="keyBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
-  <h3 style="margin:0 0 8px">ניהול מפתח כתיבה (במכשיר זה)</h3>
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <h3 style="margin:0 0 10px">ניהול מפתח כתיבה (במכשיר זה)</h3>
   <div class="row">
     <input type="password" id="editWriteKeyIn" placeholder="מפתח כתיבה חדש..." style="flex:1;text-align:center" onkeypress="if(event.key==='Enter') saveWriteKeyFromBox()">
     <button type="button" class="btn" onclick="saveWriteKeyFromBox()">שמור</button>
@@ -185,7 +217,7 @@ body.dark-mode .custom-box{border-color:#334155}
 </div>
 
 <div class="panel wide amber" id="tasksBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
   <h3 style="margin:0 0 8px">🛠️ עריכת משימות וניקוד</h3>
   <div class="task-form">
     <input type="text" id="taskNameIn" placeholder="שם המשימה..." style="flex:2" onkeypress="if(event.key==='Enter') addTaskNow()">
@@ -198,7 +230,7 @@ body.dark-mode .custom-box{border-color:#334155}
 </div>
 
 <div class="panel wide purple" id="historyBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
   <h3 style="margin:0 0 6px">📜 היסטוריית ניקוד</h3>
   <div class="hist-controls">
     <select id="histFilter" onchange="drawHistory()" style="font-size:14px;padding:7px 10px"></select>
@@ -207,48 +239,70 @@ body.dark-mode .custom-box{border-color:#334155}
   <div id="histList" class="hist-list"></div>
 </div>
 
-<div class="panel" id="addBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
-  <h3 style="margin:0 0 8px">יצירת ילד/ה חדש/ה</h3>
-  <div class="skin-pick">
-    <div class="opt sel" id="optGame" onclick="setSkin('🎮')">🎮</div>
-    <div class="opt" id="optMoon" onclick="setSkin('🌙')">🌙</div>
+<!-- Add / Edit Kid with Monster Customizer -->
+<div class="panel wide" id="addBox">
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <h3 id="addBoxTitle" style="margin:0 0 6px">✨ יצירת מפלצת לילד/ה</h3>
+  <div class="customizer-grid">
+    <div class="preview-box">
+      <div id="previewMonster" class="monster-wrap"></div>
+      <div id="previewName" style="font-weight:800;font-size:14px">המפלצת שלי</div>
+    </div>
+    <div>
+      <input type="text" id="nameIn" placeholder="שם של ילד/ה..." style="width:100%" oninput="updatePreview()" onkeypress="if(event.key==='Enter') saveKidFromBox()">
+      <div class="pick-label">צבע גוף</div>
+      <div class="chip-row" id="colorChips"></div>
+      <div class="pick-label">צורת מפלצת</div>
+      <div class="chip-row" id="bodyChips"></div>
+      <div class="pick-label">עיניים</div>
+      <div class="chip-row" id="eyeChips"></div>
+      <div class="pick-label">כובע / אביזר</div>
+      <div class="chip-row" id="hatChips"></div>
+    </div>
   </div>
   <div class="row">
-    <input type="text" id="nameIn" placeholder="כתבו שם של ילד/ה..." style="flex:1" onkeypress="if(event.key==='Enter') addKidNow()">
-    <button type="button" class="btn" onclick="addKidNow()">צור</button>
+    <button type="button" class="btn" id="saveKidBtn" onclick="saveKidFromBox()">צור מפלצת</button>
   </div>
 </div>
 
-<div class="panel green" id="ptsBox">
-  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
-  <h3 id="ptsTitle" style="margin:0"></h3>
+<!-- ClassDojo Points Panel -->
+<div class="panel wide green" id="ptsBox">
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <div class="dojo-modal-head">
+    <div class="dojo-kid-mini">
+      <span class="dojo-kid-pts" id="dojoPtsBadge">0</span>
+      <div id="dojoMonster" class="monster-wrap"></div>
+      <strong id="dojoKidName" style="font-size:15px"></strong>
+    </div>
+    <div>
+      <h3 id="ptsTitle" style="margin:0 0 4px"></h3>
+      <div style="font-size:13px;color:var(--muted)">בחר משימה או הזן ניקוד מותאם אישית</div>
+    </div>
+  </div>
   <div class="beh-grid" id="behList"></div>
-  
   <div class="custom-box">
-    <input type="number" id="customNumIn" placeholder="הכנס מספר..." min="1" style="flex:1;text-align:center;font-weight:bold" onkeypress="if(event.key==='Enter') changeCustomPts(1)">
+    <input type="number" id="customNumIn" placeholder="מספר נקודות..." min="1" style="flex:1;max-width:190px;text-align:center;font-weight:800" onkeypress="if(event.key==='Enter') changeCustomPts(1)">
     <button type="button" class="icon-btn plus" title="הוסף נקודות" onclick="changeCustomPts(1)">➕</button>
-    <button type="button" class="icon-btn trash" title="הורד נקודות" onclick="changeCustomPts(-1)">🗑️</button>
+    <button type="button" class="icon-btn trash" title="הורד נקודות" onclick="changeCustomPts(-1)">➖</button>
   </div>
 </div>
 
 <div class="grid" id="grid">
   <div class="card" id="sumCard" onclick="openSumPts()">
     <span class="pts zero" id="sumBadge">0</span>
-    <div class="ava-emoji">🏠</div>
+    <div class="monster-wrap"><div style="font-size:64px;line-height:1">🏰</div></div>
     <div class="kid-name">סך הנקודות</div>
   </div>
 
   <div id="kidsArea" style="display:contents"></div>
 
   <div class="card card-plus admin-only-card" onclick="openAddBox()">
-    <div class="ava-emoji">➕</div>
+    <div class="monster-wrap"><div style="font-size:56px;line-height:1">➕</div></div>
     <div class="plus-txt">ילד/ה חדש/ה</div>
   </div>
 </div>
 
 <script>
-// --- הגדרות קריאה לענן (מפתח קריאה בלבד לצפייה) ---
 var CLOUD_CONFIG = {
   enabled: true,
   binId: '6aff2ec1ac6210605a956595',
@@ -275,223 +329,349 @@ var EMOJI_CHOICES = [
   '🚗','🐕','🌱','🧤','👟','🧥','🧃','🍳','🧊','🕯️','📌','🎯'
 ];
 
+var COLORS = ['#3b82f6','#10b981','#8b5cf6','#f59e0b','#ec4899','#06b6d4','#ef4444'];
+var BODY_STYLES = [
+  { id: 'round', label: 'עגול' },
+  { id: 'tall', label: 'גבוה' },
+  { id: 'chonk', label: 'שמנמן' }
+];
+var EYE_STYLES = [
+  { id: 'cyclops', label: 'עין אחת' },
+  { id: 'twin', label: 'שתי עיניים' },
+  { id: 'cool', label: 'משקפיים' }
+];
+var HAT_STYLES = [
+  { id: 'none', label: 'ללא' },
+  { id: 'chef', label: 'שף 👨‍🍳' },
+  { id: 'crown', label: 'כתר 👑' },
+  { id: 'horns', label: 'קרניים 😈' },
+  { id: 'headphones', label: 'אוזניות 🎧' }
+];
+
 var kids = [];
 var tasks = DEFAULT_BEHS.slice();
 var historyLog = [];
 var newlyAddedKidNames = {};
+var editingKidIdx = null;
 var isAdmin = false;
 var isSaving = false;
-var curSkin = '🎮';
 var curTaskEmoji = '🧹';
 var targetMode = null;
 
-function isBinConfigured() {
-  return CLOUD_CONFIG.enabled &&
-    CLOUD_CONFIG.binId &&
-    CLOUD_CONFIG.binId !== 'PUT_YOUR_BIN_ID_HERE';
-}
+var draftAvatar = {
+  color: '#3b82f6',
+  body: 'round',
+  eyes: 'cyclops',
+  hat: 'chef',
+  skin: '🎮'
+};
 
-function getReadKey() {
-  if (CLOUD_CONFIG.readKey && CLOUD_CONFIG.readKey !== 'PUT_YOUR_READ_KEY_HERE') {
-    return CLOUD_CONFIG.readKey.trim();
+function renderMonsterSVG(avatar) {
+  var av = avatar || {};
+  var color = av.color || (av.skin === '🌙' ? '#8b5cf6' : '#3b82f6');
+  var body = av.body || 'round';
+  var eyes = av.eyes || (av.skin === '🌙' ? 'cool' : 'cyclops');
+  var hat = av.hat || 'none';
+
+  var bodyPath = body === 'tall'
+    ? 'M30,86 L30,36 C30,20 70,20 70,36 L70,86 C70,92 30,92 30,86 Z'
+    : body === 'chonk'
+      ? 'M18,88 C16,52 24,28 50,28 C76,28 84,52 82,88 Z'
+      : 'M24,88 C22,45 30,26 50,26 C70,26 78,45 76,88 Z';
+
+  var eyesSvg = '';
+  if (eyes === 'cyclops') {
+    eyesSvg =
+      '<g class="monster-blink">' +
+        '<circle cx="50" cy="52" r="13" fill="#fff" stroke="#0f172a" stroke-width="3"/>' +
+        '<circle cx="52" cy="52" r="6" fill="#0f172a"/>' +
+        '<circle cx="54" cy="49" r="2.2" fill="#fff"/>' +
+      '</g>';
+  } else if (eyes === 'cool') {
+    eyesSvg =
+      '<rect x="28" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
+      '<rect x="53" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
+      '<line x1="47" y1="49" x2="53" y2="49" stroke="#0f172a" stroke-width="3"/>';
+  } else {
+    eyesSvg =
+      '<g class="monster-blink">' +
+        '<circle cx="39" cy="52" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
+        '<circle cx="61" cy="52" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
+        '<circle cx="40" cy="52" r="4.5" fill="#0f172a"/>' +
+        '<circle cx="62" cy="52" r="4.5" fill="#0f172a"/>' +
+      '</g>';
   }
-  return '';
-}
 
-function getWriteKey() {
-  try {
-    return (localStorage.getItem(WRITE_KEY_STORAGE) || '').trim();
-  } catch (e) {
-    return '';
+  var hatSvg = '';
+  if (hat === 'chef') {
+    hatSvg =
+      '<path d="M32,30 C22,30 20,16 32,14 C36,6 64,6 68,14 C80,16 78,30 68,30 Z" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>' +
+      '<rect x="33" y="25" width="34" height="8" rx="3" fill="#e2e8f0"/>';
+  } else if (hat === 'crown') {
+    hatSvg = '<polygon points="28,31 32,12 44,23 50,9 56,23 68,12 72,31" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>';
+  } else if (hat === 'horns') {
+    hatSvg =
+      '<path d="M32,31 Q22,12 36,15 Q39,24 41,30 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
+      '<path d="M68,31 Q78,12 64,15 Q61,24 59,30 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>';
+  } else if (hat === 'headphones') {
+    hatSvg =
+      '<path d="M22,55 C22,22 78,22 78,55" fill="none" stroke="#1e293b" stroke-width="5"/>' +
+      '<rect x="15" y="45" width="11" height="22" rx="5" fill="#ef4444"/>' +
+      '<rect x="74" y="45" width="11" height="22" rx="5" fill="#ef4444"/>';
   }
+
+  return (
+    '<svg class="monster-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<ellipse cx="50" cy="92" rx="26" ry="5" fill="rgba(15,23,42,.15)"/>' +
+      '<path d="' + bodyPath + '" fill="' + color + '" stroke="#0f172a" stroke-width="3"/>' +
+      eyesSvg +
+      '<path d="M38,71 Q50,82 62,71" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      hatSvg +
+    '</svg>'
+  );
 }
 
-function setWriteKey(val) {
-  try {
-    var clean = (val || '').trim();
-    if (clean) {
-      localStorage.setItem(WRITE_KEY_STORAGE, clean);
-    } else {
-      localStorage.removeItem(WRITE_KEY_STORAGE);
+/* Confetti & floating delta */
+function spawnDeltaBubble(cardEl, delta) {
+  if (!cardEl || !delta) return;
+  var b = document.createElement('div');
+  b.className = 'float-delta ' + (delta > 0 ? 'pos' : 'neg');
+  b.textContent = (delta > 0 ? '+' : '') + delta;
+  cardEl.appendChild(b);
+  setTimeout(function() { if (b.parentNode) b.parentNode.removeChild(b); }, 1000);
+}
+
+function launchConfetti() {
+  var canvas = document.getElementById('confettiCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#22c55e','#3b82f6','#f59e0b','#ec4899','#8b5cf6'];
+  var pieces = [];
+  for (var i = 0; i < 42; i++) {
+    pieces.push({
+      x: canvas.width * (0.25 + Math.random() * 0.5),
+      y: canvas.height * 0.25,
+      vx: (Math.random() - 0.5) * 10,
+      vy: -6 - Math.random() * 7,
+      size: 6 + Math.random() * 6,
+      color: colors[i % colors.length],
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.25
+    });
+  }
+  var frames = 0;
+  function tick() {
+    frames++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
     }
-  } catch (e) {}
+    if (frames < 55) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
 }
+
+/* Cloud & storage */
+function isBinConfigured() { return CLOUD_CONFIG.enabled && CLOUD_CONFIG.binId && CLOUD_CONFIG.binId !== 'PUT_YOUR_BIN_ID_HERE'; }
+function getReadKey() { return (CLOUD_CONFIG.readKey && CLOUD_CONFIG.readKey !== 'PUT_YOUR_READ_KEY_HERE') ? CLOUD_CONFIG.readKey.trim() : ''; }
+function getWriteKey() { try { return (localStorage.getItem(WRITE_KEY_STORAGE) || '').trim(); } catch (e) { return ''; } }
+function setWriteKey(val) { try { var c = (val || '').trim(); if (c) localStorage.setItem(WRITE_KEY_STORAGE, c); else localStorage.removeItem(WRITE_KEY_STORAGE); } catch (e) {} }
+function setSyncStatus(t) { var el = document.getElementById('syncStatus'); if (el) el.textContent = t; }
+function getBinUrl() { return 'https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_CONFIG.binId.trim()); }
 
 function applyTheme(mode) {
-  var isDark = (mode === 'dark');
+  var isDark = mode === 'dark';
   document.body.classList.toggle('dark-mode', isDark);
   var btn = document.getElementById('themeBtn');
-  if (btn) {
-    btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה';
-  }
+  if (btn) btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה';
 }
-
 function toggleTheme() {
-  var nextMode = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
-  try {
-    localStorage.setItem(THEME_STORAGE, nextMode);
-  } catch (e) {}
-  applyTheme(nextMode);
+  var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+  try { localStorage.setItem(THEME_STORAGE, next); } catch (e) {}
+  applyTheme(next);
 }
-
 function initTheme() {
   var saved = '';
-  try {
-    saved = localStorage.getItem(THEME_STORAGE) || '';
-  } catch (e) {}
-  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    saved = 'dark';
-  }
+  try { saved = localStorage.getItem(THEME_STORAGE) || ''; } catch (e) {}
+  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
   applyTheme(saved === 'dark' ? 'dark' : 'light');
 }
 
-function setSyncStatus(text) {
-  var el = document.getElementById('syncStatus');
-  if (el) el.textContent = text;
-}
-
-function getBinUrl() {
-  return 'https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_CONFIG.binId.trim());
-}
-
 function isEditingPanelOpen() {
-  var ids = ['authBox', 'keyBox', 'addBox', 'ptsBox', 'historyBox', 'tasksBox'];
-  for (var i = 0; i < ids.length; i++) {
-    var el = document.getElementById(ids[i]);
-    if (el && el.style.display === 'block') return true;
-  }
+  var ids = ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox'];
+  for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.style.display === 'block') return true; }
   return false;
 }
 
 function normalizeTasks(raw) {
-  if (!Array.isArray(raw) || raw.length === 0) {
-    return DEFAULT_BEHS.slice();
-  }
-  var out = [];
-  for (var i = 0; i < raw.length; i++) {
-    var item = raw[i] || {};
-    var p = parseInt(item.p, 10);
-    if (!item.t) continue;
-    out.push({
-      e: item.e || '⭐',
-      t: String(item.t),
-      p: isNaN(p) || p <= 0 ? 1 : p
-    });
-  }
-  return out.length ? out : DEFAULT_BEHS.slice();
+  if (!Array.isArray(raw) || !raw.length) return DEFAULT_BEHS.slice();
+  return raw.filter(function(x){ return x && x.t; }).map(function(x){
+    var p = parseInt(x.p, 10);
+    return { e: x.e || '⭐', t: String(x.t), p: isNaN(p) || p <= 0 ? 1 : p };
+  });
 }
 
 function loadFromCloud(isBackground) {
   var rk = getReadKey();
-  if (!isBinConfigured() || !rk) {
-    setSyncStatus('חסר חיבור לענן');
-    return;
-  }
-  if (isBackground && (document.visibilityState === 'hidden' || isSaving || isEditingPanelOpen())) {
-    return;
-  }
-  if (!isBackground) {
-    setSyncStatus('מסנכרן מהענן...');
-  }
-  fetch(getBinUrl() + '/latest', {
-    method: 'GET',
-    headers: {
-      'X-Access-Key': rk
-    }
-  })
-  .then(function(res) {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  })
-  .then(function(data) {
-    if (isSaving || (isBackground && isEditingPanelOpen())) return;
-    var record = data && data.record ? data.record : data;
-    if (record && Array.isArray(record.kids)) {
-      var nextKids = record.kids;
-      var nextHist = Array.isArray(record.history) ? record.history : [];
-      var nextTasks = Array.isArray(record.tasks) ? normalizeTasks(record.tasks) : tasks;
-      var changed = (JSON.stringify(nextKids) !== JSON.stringify(kids)) ||
-                    (JSON.stringify(nextHist) !== JSON.stringify(historyLog)) ||
-                    (JSON.stringify(nextTasks) !== JSON.stringify(tasks));
-      if (changed) {
-        kids = nextKids;
-        historyLog = nextHist;
-        tasks = nextTasks;
-        drawAll();
-      }
-      setSyncStatus('מסונכרן עם הענן');
-    } else {
-      kids = [];
-      historyLog = [];
-      tasks = DEFAULT_BEHS.slice();
-      drawAll();
-      setSyncStatus('אין נתונים בענן');
-    }
-  })
-  .catch(function() {
-    setSyncStatus('שגיאת חיבור לענן');
-  });
+  if (!isBinConfigured() || !rk) { setSyncStatus('חסר חיבור לענן'); return; }
+  if (isBackground && (document.visibilityState === 'hidden' || isSaving || isEditingPanelOpen())) return;
+  if (!isBackground) setSyncStatus('מסנכרן מהענן...');
+  fetch(getBinUrl() + '/latest', { headers: { 'X-Access-Key': rk } })
+    .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+    .then(function(data){
+      if (isSaving || (isBackground && isEditingPanelOpen())) return;
+      var rec = data && data.record ? data.record : data;
+      if (rec && Array.isArray(rec.kids)) {
+        var nextKids = rec.kids;
+        var nextHist = Array.isArray(rec.history) ? rec.history : [];
+        var nextTasks = Array.isArray(rec.tasks) ? normalizeTasks(rec.tasks) : tasks;
+        if (JSON.stringify(nextKids) !== JSON.stringify(kids) ||
+            JSON.stringify(nextHist) !== JSON.stringify(historyLog) ||
+            JSON.stringify(nextTasks) !== JSON.stringify(tasks)) {
+          kids = nextKids; historyLog = nextHist; tasks = nextTasks; drawAll();
+        }
+        setSyncStatus('מסונכרן עם הענן');
+      } else { kids = []; historyLog = []; tasks = DEFAULT_BEHS.slice(); drawAll(); setSyncStatus('אין נתונים בענן'); }
+    })
+    .catch(function(){ setSyncStatus('שגיאת חיבור לענן'); });
 }
 
 function saveAll() {
-  if (!isBinConfigured()) {
-    setSyncStatus('חסר חיבור לענן');
-    return;
-  }
+  if (!isBinConfigured()) { setSyncStatus('חסר חיבור לענן'); return; }
   var wk = getWriteKey();
-  if (!wk) {
-    setSyncStatus('חסר מפתח כתיבה');
-    return;
-  }
+  if (!wk) { setSyncStatus('חסר מפתח כתיבה'); return; }
   isSaving = true;
   setSyncStatus('שומר לענן...');
   fetch(getBinUrl(), {
     method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Access-Key': wk
-    },
+    headers: { 'Content-Type': 'application/json', 'X-Access-Key': wk },
     body: JSON.stringify({ kids: kids, history: historyLog, tasks: tasks })
   })
-  .then(function(res) {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  })
-  .then(function() {
-    isSaving = false;
-    setSyncStatus('נשמר בענן');
-  })
-  .catch(function() {
-    isSaving = false;
-    setSyncStatus('שגיאה בשמירה לענן');
-  });
+  .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+  .then(function(){ isSaving = false; setSyncStatus('נשמר בענן'); })
+  .catch(function(){ isSaving = false; setSyncStatus('שגיאה בשמירה לענן'); });
 }
 
-function addHistoryEntry(targetName, delta, reason) {
+function addHistoryEntry(who, delta, reason) {
   var now = new Date();
-  var dateStr = now.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  var timeStr = now.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
   historyLog.unshift({
-    ts: dateStr + ' ' + timeStr,
-    who: targetName,
-    delta: delta,
-    reason: reason
+    ts: now.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'}) + ' ' +
+        now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),
+    who: who, delta: delta, reason: reason
   });
-  if (historyLog.length > MAX_HISTORY_ITEMS) {
-    historyLog = historyLog.slice(0, MAX_HISTORY_ITEMS);
-  }
+  if (historyLog.length > MAX_HISTORY_ITEMS) historyLog = historyLog.slice(0, MAX_HISTORY_ITEMS);
 }
 
 function closePanels() {
-  document.getElementById('authBox').style.display = 'none';
-  document.getElementById('keyBox').style.display = 'none';
-  document.getElementById('addBox').style.display = 'none';
-  document.getElementById('ptsBox').style.display = 'none';
-  document.getElementById('historyBox').style.display = 'none';
-  document.getElementById('tasksBox').style.display = 'none';
+  ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox'].forEach(function(id){
+    document.getElementById(id).style.display = 'none';
+  });
 }
 
-/* --- ניהול משימות --- */
+/* Customizer */
+function buildCustomizerChips() {
+  var cBox = document.getElementById('colorChips');
+  cBox.innerHTML = '';
+  COLORS.forEach(function(col){
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'color-dot' + (draftAvatar.color === col ? ' sel' : '');
+    d.style.background = col;
+    d.onclick = function(){ draftAvatar.color = col; buildCustomizerChips(); updatePreview(); };
+    cBox.appendChild(d);
+  });
+
+  function fillStyleChips(containerId, list, key) {
+    var box = document.getElementById(containerId);
+    box.innerHTML = '';
+    list.forEach(function(item){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'style-chip' + (draftAvatar[key] === item.id ? ' sel' : '');
+      b.textContent = item.label;
+      b.onclick = function(){ draftAvatar[key] = item.id; fillStyleChips(containerId, list, key); updatePreview(); };
+      box.appendChild(b);
+    });
+  }
+  fillStyleChips('bodyChips', BODY_STYLES, 'body');
+  fillStyleChips('eyeChips', EYE_STYLES, 'eyes');
+  fillStyleChips('hatChips', HAT_STYLES, 'hat');
+}
+
+function updatePreview() {
+  document.getElementById('previewMonster').innerHTML = renderMonsterSVG(draftAvatar);
+  var n = document.getElementById('nameIn').value.trim();
+  document.getElementById('previewName').textContent = n || 'המפלצת שלי';
+}
+
+function openAddBox(editIdx) {
+  if (!isAdmin) return;
+  closePanels();
+  editingKidIdx = (typeof editIdx === 'number') ? editIdx : null;
+  var inp = document.getElementById('nameIn');
+  if (editingKidIdx !== null && kids[editingKidIdx]) {
+    var k = kids[editingKidIdx];
+    document.getElementById('addBoxTitle').textContent = '🎨 עריכת מפלצת עבור ' + k.name;
+    document.getElementById('saveKidBtn').textContent = 'שמור שינויים';
+    inp.value = k.name;
+    draftAvatar = {
+      color: k.color || '#3b82f6',
+      body: k.body || 'round',
+      eyes: k.eyes || 'cyclops',
+      hat: k.hat || 'none',
+      skin: k.skin || '🎮'
+    };
+  } else {
+    document.getElementById('addBoxTitle').textContent = '✨ יצירת מפלצת לילד/ה';
+    document.getElementById('saveKidBtn').textContent = 'צור מפלצת';
+    inp.value = '';
+    draftAvatar = { color: '#3b82f6', body: 'round', eyes: 'cyclops', hat: 'chef', skin: '🎮' };
+  }
+  buildCustomizerChips();
+  updatePreview();
+  document.getElementById('addBox').style.display = 'block';
+  inp.focus();
+}
+
+function saveKidFromBox() {
+  if (!isAdmin) return;
+  var inp = document.getElementById('nameIn');
+  var val = inp.value.trim();
+  if (!val) { inp.style.borderColor = '#ef4444'; inp.focus(); return; }
+  if (editingKidIdx !== null && kids[editingKidIdx]) {
+    kids[editingKidIdx].name = val;
+    kids[editingKidIdx].color = draftAvatar.color;
+    kids[editingKidIdx].body = draftAvatar.body;
+    kids[editingKidIdx].eyes = draftAvatar.eyes;
+    kids[editingKidIdx].hat = draftAvatar.hat;
+  } else {
+    kids.push({
+      name: val, skin: draftAvatar.skin, pts: 0,
+      color: draftAvatar.color, body: draftAvatar.body, eyes: draftAvatar.eyes, hat: draftAvatar.hat
+    });
+    newlyAddedKidNames[val] = true;
+    launchConfetti();
+  }
+  editingKidIdx = null;
+  closePanels();
+  drawAll();
+  saveAll();
+}
+
+/* Tasks */
 function openTasksBox() {
   if (!isAdmin) return;
   closePanels();
@@ -501,475 +681,210 @@ function openTasksBox() {
   drawEmojiPicker();
   drawTaskList();
   document.getElementById('tasksBox').style.display = 'block';
-  document.getElementById('taskNameIn').focus();
 }
-
 function drawEmojiPicker() {
-  var picker = document.getElementById('taskEmojiPicker');
-  picker.innerHTML = '';
-  for (var i = 0; i < EMOJI_CHOICES.length; i++) {
-    (function(em) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'emoji-opt' + (curTaskEmoji === em ? ' sel' : '');
-      btn.textContent = em;
-      btn.onclick = function() {
-        curTaskEmoji = em;
-        drawEmojiPicker();
-      };
-      picker.appendChild(btn);
-    })(EMOJI_CHOICES[i]);
-  }
+  var p = document.getElementById('taskEmojiPicker'); p.innerHTML = '';
+  EMOJI_CHOICES.forEach(function(em){
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = 'emoji-opt' + (curTaskEmoji === em ? ' sel' : '');
+    b.textContent = em;
+    b.onclick = function(){ curTaskEmoji = em; drawEmojiPicker(); };
+    p.appendChild(b);
+  });
 }
-
 function addTaskNow() {
   if (!isAdmin) return;
-  var nameIn = document.getElementById('taskNameIn');
-  var ptsIn = document.getElementById('taskPtsIn');
-  var msg = document.getElementById('taskMsg');
-  var title = nameIn.value.trim();
-  var pts = parseInt(ptsIn.value, 10);
-
-  if (!title) {
-    msg.className = 'msg err';
-    msg.textContent = 'יש להזין שם למשימה';
-    nameIn.focus();
-    return;
-  }
-  if (isNaN(pts) || pts <= 0) {
-    msg.className = 'msg err';
-    msg.textContent = 'הניקוד חייב להיות מספר חיובי';
-    ptsIn.focus();
-    return;
-  }
-
-  tasks.push({ e: curTaskEmoji || '⭐', t: title, p: pts });
-  nameIn.value = '';
-  ptsIn.value = '1';
-  msg.className = 'msg ok';
-  msg.textContent = 'המשימה נוספה';
-  drawTaskList();
-  saveAll();
+  var n = document.getElementById('taskNameIn'), p = document.getElementById('taskPtsIn'), m = document.getElementById('taskMsg');
+  var title = n.value.trim(), pts = parseInt(p.value, 10);
+  if (!title) { m.className = 'msg err'; m.textContent = 'יש להזין שם למשימה'; return; }
+  if (isNaN(pts) || pts <= 0) { m.className = 'msg err'; m.textContent = 'הניקוד חייב להיות חיובי'; return; }
+  tasks.push({ e: curTaskEmoji, t: title, p: pts });
+  n.value = ''; p.value = '1'; m.className = 'msg ok'; m.textContent = 'המשימה נוספה';
+  drawTaskList(); saveAll();
 }
-
-function delTask(idx) {
-  if (!isAdmin) return;
-  tasks.splice(idx, 1);
-  drawTaskList();
-  saveAll();
-}
-
+function delTask(idx) { if (!isAdmin) return; tasks.splice(idx, 1); drawTaskList(); saveAll(); }
 function drawTaskList() {
-  var list = document.getElementById('taskList');
-  list.innerHTML = '';
-  if (!tasks.length) {
-    var empty = document.createElement('div');
-    empty.className = 'hist-empty';
-    empty.textContent = 'אין משימות מוגדרות.';
-    list.appendChild(empty);
-    return;
-  }
-  for (var i = 0; i < tasks.length; i++) {
-    (function(idx) {
-      var item = tasks[idx];
-      var row = document.createElement('div');
-      row.className = 'task-row';
-
-      var title = document.createElement('span');
-      title.className = 'task-title';
-      title.textContent = (item.e || '⭐') + ' ' + item.t;
-
-      var pill = document.createElement('span');
-      pill.className = 'task-pts-pill';
-      pill.textContent = '+' + item.p;
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'task-del';
-      del.textContent = 'הסר';
-      del.onclick = function() { delTask(idx); };
-
-      row.appendChild(title);
-      row.appendChild(pill);
-      row.appendChild(del);
-      list.appendChild(row);
-    })(i);
-  }
+  var list = document.getElementById('taskList'); list.innerHTML = '';
+  tasks.forEach(function(item, idx){
+    var r = document.createElement('div'); r.className = 'task-row';
+    r.innerHTML = '<span class="task-title">' + item.e + ' ' + item.t + '</span><span class="task-pts-pill">+' + item.p + '</span>';
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'task-del'; d.textContent = 'הסר';
+    d.onclick = function(){ delTask(idx); };
+    r.appendChild(d); list.appendChild(r);
+  });
 }
 
-/* --- היסטוריה --- */
+/* History & Auth */
 function openHistoryBox() {
   closePanels();
-  var filter = document.getElementById('histFilter');
-  var prevVal = filter.value;
-  filter.innerHTML = '';
-
-  var optAll = document.createElement('option');
-  optAll.value = '__ALL__';
-  optAll.textContent = 'הכל (כל הילדים)';
-  filter.appendChild(optAll);
-
-  var seenNames = {};
-  for (var i = 0; i < kids.length; i++) {
-    var kn = kids[i].name;
-    if (!seenNames[kn]) {
-      seenNames[kn] = true;
-      var o = document.createElement('option');
-      o.value = kn;
-      o.textContent = kn;
-      filter.appendChild(o);
+  var f = document.getElementById('histFilter'), prev = f.value;
+  f.innerHTML = '<option value="__ALL__">הכל (כל הילדים)</option>';
+  var seen = {};
+  kids.concat(historyLog).forEach(function(x){
+    var name = x.name || x.who;
+    if (name && name !== 'כל הילדים' && !seen[name]) {
+      seen[name] = true;
+      var o = document.createElement('option'); o.value = name; o.textContent = name; f.appendChild(o);
     }
-  }
-  for (var j = 0; j < historyLog.length; j++) {
-    var hn = historyLog[j].who;
-    if (hn && hn !== 'כל הילדים' && !seenNames[hn]) {
-      seenNames[hn] = true;
-      var o2 = document.createElement('option');
-      o2.value = hn;
-      o2.textContent = hn;
-      filter.appendChild(o2);
-    }
-  }
-  if (prevVal && (prevVal === '__ALL__' || seenNames[prevVal])) {
-    filter.value = prevVal;
-  } else {
-    filter.value = '__ALL__';
-  }
-
+  });
+  f.value = (prev && (prev === '__ALL__' || seen[prev])) ? prev : '__ALL__';
   drawHistory();
   document.getElementById('historyBox').style.display = 'block';
 }
-
 function drawHistory() {
-  var list = document.getElementById('histList');
-  var filterVal = document.getElementById('histFilter').value;
+  var list = document.getElementById('histList'), fv = document.getElementById('histFilter').value;
   list.innerHTML = '';
-
-  var filtered = [];
-  for (var i = 0; i < historyLog.length; i++) {
-    var item = historyLog[i];
-    if (filterVal === '__ALL__' || item.who === filterVal) {
-      filtered.push(item);
-    }
-  }
-
-  if (filtered.length === 0) {
-    var empty = document.createElement('div');
-    empty.className = 'hist-empty';
-    empty.textContent = 'אין עדיין רשומות בהיסטוריה.';
-    list.appendChild(empty);
-    return;
-  }
-
-  for (var k = 0; k < filtered.length; k++) {
-    var h = filtered[k];
-    var row = document.createElement('div');
-    row.className = 'hist-item';
-
-    var info = document.createElement('div');
-    info.className = 'hist-info';
-
-    var main = document.createElement('div');
-    main.className = 'hist-main';
-    main.textContent = (h.who || '') + ' — ' + (h.reason || '');
-
-    var meta = document.createElement('div');
-    meta.className = 'hist-meta';
-    meta.textContent = h.ts || '';
-
-    info.appendChild(main);
-    info.appendChild(meta);
-
-    var badge = document.createElement('span');
-    if (h.delta > 0) {
-      badge.className = 'hist-delta pos';
-      badge.textContent = '+' + h.delta;
-    } else if (h.delta < 0) {
-      badge.className = 'hist-delta neg';
-      badge.textContent = '' + h.delta;
-    } else {
-      badge.className = 'hist-delta neu';
-      badge.textContent = '0';
-    }
-
-    row.appendChild(info);
-    row.appendChild(badge);
-    list.appendChild(row);
-  }
+  var rows = historyLog.filter(function(h){ return fv === '__ALL__' || h.who === fv; });
+  if (!rows.length) { list.innerHTML = '<div class="hist-empty">אין עדיין רשומות בהיסטוריה.</div>'; return; }
+  rows.forEach(function(h){
+    var r = document.createElement('div'); r.className = 'hist-item';
+    var cls = h.delta > 0 ? 'pos' : h.delta < 0 ? 'neg' : 'neu';
+    var txt = h.delta > 0 ? '+' + h.delta : '' + h.delta;
+    r.innerHTML = '<div class="hist-info"><div class="hist-main">' + h.who + ' — ' + h.reason + '</div><div class="hist-meta">' + h.ts + '</div></div><span class="hist-delta ' + cls + '">' + txt + '</span>';
+    list.appendChild(r);
+  });
 }
+function clearHistory() { if (!isAdmin || !confirm('למחוק את כל היסטוריית הניקוד?')) return; historyLog = []; drawHistory(); saveAll(); }
 
-function clearHistory() {
-  if (!isAdmin) return;
-  if (!confirm('למחוק את כל היסטוריית הניקוד?')) return;
-  historyLog = [];
-  drawHistory();
-  saveAll();
-}
-
-function openAuthBox() {
-  closePanels();
-  document.getElementById('authBox').style.display = 'block';
-  var wkInp = document.getElementById('loginWriteKeyIn');
-  wkInp.value = getWriteKey();
-  document.getElementById('authMsg').textContent = '';
-  wkInp.focus();
-}
-
-function loginAdmin() {
-  var wkInp = document.getElementById('loginWriteKeyIn');
-  var msg = document.getElementById('authMsg');
-  var wk = wkInp.value.trim();
-  if (!wk) {
-    msg.className = 'msg err';
-    msg.textContent = 'יש להזין מפתח כתיבה של הורים';
-    wkInp.focus();
-    return;
-  }
-  setWriteKey(wk);
-  isAdmin = true;
-  closePanels();
-  updateRoleUI();
-  drawAll();
-}
-
-function logoutAdmin() {
-  isAdmin = false;
-  closePanels();
-  updateRoleUI();
-  drawAll();
-}
-
-function openKeyBox() {
-  if (!isAdmin) return;
-  closePanels();
-  document.getElementById('keyBox').style.display = 'block';
-  var wkInp = document.getElementById('editWriteKeyIn');
-  wkInp.value = getWriteKey();
-  document.getElementById('keyMsg').textContent = '';
-  wkInp.focus();
-}
-
-function saveWriteKeyFromBox() {
-  if (!isAdmin) return;
-  var wkInp = document.getElementById('editWriteKeyIn');
-  var msg = document.getElementById('keyMsg');
-  var wk = wkInp.value.trim();
-  if (!wk) {
-    msg.className = 'msg err';
-    msg.textContent = 'מפתח הכתיבה לא יכול להיות ריק';
-    wkInp.focus();
-    return;
-  }
-  setWriteKey(wk);
-  msg.className = 'msg ok';
-  msg.textContent = 'מפתח הכתיבה עודכן במכשיר זה';
-}
+function openAuthBox() { closePanels(); document.getElementById('authBox').style.display = 'block'; var i = document.getElementById('loginWriteKeyIn'); i.value = getWriteKey(); document.getElementById('authMsg').textContent = ''; i.focus(); }
+function loginAdmin() { var i = document.getElementById('loginWriteKeyIn'), wk = i.value.trim(); if (!wk) { document.getElementById('authMsg').className = 'msg err'; document.getElementById('authMsg').textContent = 'יש להזין מפתח כתיבה'; return; } setWriteKey(wk); isAdmin = true; closePanels(); updateRoleUI(); drawAll(); }
+function logoutAdmin() { isAdmin = false; closePanels(); updateRoleUI(); drawAll(); }
+function openKeyBox() { if (!isAdmin) return; closePanels(); document.getElementById('keyBox').style.display = 'block'; var i = document.getElementById('editWriteKeyIn'); i.value = getWriteKey(); document.getElementById('keyMsg').textContent = ''; i.focus(); }
+function saveWriteKeyFromBox() { if (!isAdmin) return; var i = document.getElementById('editWriteKeyIn'), wk = i.value.trim(); if (!wk) return; setWriteKey(wk); document.getElementById('keyMsg').className = 'msg ok'; document.getElementById('keyMsg').textContent = 'עודכן במכשיר זה'; }
 
 function updateRoleUI() {
   document.body.classList.toggle('is-admin', isAdmin);
-  var badge = document.getElementById('roleBadge');
-  var authBtn = document.getElementById('authBtn');
-  var sumCard = document.getElementById('sumCard');
-  if (isAdmin) {
-    badge.className = 'role-badge admin';
-    badge.textContent = 'מנהל (הורים)';
-    authBtn.style.display = 'none';
-    sumCard.className = 'card';
-  } else {
-    badge.className = 'role-badge viewer';
-    badge.textContent = 'צפייה בלבד';
-    authBtn.style.display = 'inline-block';
-    sumCard.className = 'card readonly';
-  }
+  var b = document.getElementById('roleBadge'), ab = document.getElementById('authBtn'), sc = document.getElementById('sumCard');
+  if (isAdmin) { b.className = 'role-badge admin'; b.textContent = 'מנהל (הורים)'; ab.style.display = 'none'; sc.className = 'card'; }
+  else { b.className = 'role-badge viewer'; b.textContent = 'צפייה בלבד'; ab.style.display = 'inline-block'; sc.className = 'card readonly'; }
 }
 
-function openAddBox() {
-  if (!isAdmin) return;
-  closePanels();
-  document.getElementById('addBox').style.display = 'block';
-  var inp = document.getElementById('nameIn');
-  inp.value = '';
-  inp.style.borderColor = '#cbd5e1';
-  inp.focus();
-}
-
-function setSkin(emoji) {
-  curSkin = emoji;
-  document.getElementById('optGame').className = (emoji === '🎮') ? 'opt sel' : 'opt';
-  document.getElementById('optMoon').className = (emoji === '🌙') ? 'opt sel' : 'opt';
-}
-
-function addKidNow() {
-  if (!isAdmin) return;
-  var inp = document.getElementById('nameIn');
-  var val = inp.value.trim();
-  if (!val) {
-    inp.style.borderColor = '#ef4444';
-    inp.focus();
-    return;
-  }
-  kids.push({ name: val, skin: curSkin, pts: 0 });
-  newlyAddedKidNames[val] = true;
-  inp.value = '';
-  closePanels();
-  drawAll();
-  saveAll();
-}
-
-function resetPts() {
-  if (!isAdmin) return;
-  for (var i = 0; i < kids.length; i++) {
-    kids[i].pts = 0;
-  }
-  addHistoryEntry('כל הילדים', 0, 'איפוס נקודות');
-  drawAll();
-  saveAll();
-}
+function resetPts() { if (!isAdmin) return; kids.forEach(function(k){ k.pts = 0; }); addHistoryEntry('כל הילדים', 0, 'איפוס נקודות'); drawAll(); saveAll(); }
+function delKid(e, idx) { e.stopPropagation(); if (!isAdmin) return; var rm = kids[idx]; if (rm) delete newlyAddedKidNames[rm.name]; kids.splice(idx, 1); drawAll(); saveAll(); }
 
 function openSumPts() {
   if (!isAdmin) return;
-  targetMode = 'ALL';
-  closePanels();
-  document.getElementById('ptsTitle').textContent = '🏠 סך הנקודות (משנה לכל אחד)';
-  var numIn = document.getElementById('customNumIn');
-  numIn.value = '';
-  numIn.style.borderColor = '#cbd5e1';
+  targetMode = 'ALL'; closePanels();
+  document.getElementById('dojoMonster').innerHTML = '<div style="font-size:60px">🏰</div>';
+  document.getElementById('dojoKidName').textContent = 'כל הבית';
+  document.getElementById('dojoPtsBadge').textContent = kids.reduce(function(s,k){return s+k.pts;},0);
+  document.getElementById('ptsTitle').textContent = 'סך הנקודות (משנה לכל הילדים)';
+  document.getElementById('customNumIn').value = '';
   drawBehs();
   document.getElementById('ptsBox').style.display = 'block';
 }
 
 function openKidPts(idx) {
   if (!isAdmin) return;
-  targetMode = idx;
+  targetMode = idx; closePanels();
   var k = kids[idx];
-  closePanels();
-  document.getElementById('ptsTitle').textContent = k.skin + ' נקודות עבור ' + k.name + ' (' + k.pts + ')';
-  var numIn = document.getElementById('customNumIn');
-  numIn.value = '';
-  numIn.style.borderColor = '#cbd5e1';
+  document.getElementById('dojoMonster').innerHTML = renderMonsterSVG(k);
+  document.getElementById('dojoKidName').textContent = k.name;
+  document.getElementById('dojoPtsBadge').textContent = k.pts;
+  document.getElementById('ptsTitle').textContent = 'הענקת ניקוד עבור ' + k.name;
+  document.getElementById('customNumIn').value = '';
   drawBehs();
   document.getElementById('ptsBox').style.display = 'block';
-}
-
-function delKid(e, idx) {
-  e.stopPropagation();
-  if (!isAdmin) return;
-  var removed = kids[idx];
-  if (removed && removed.name) {
-    delete newlyAddedKidNames[removed.name];
-  }
-  kids.splice(idx, 1);
-  drawAll();
-  saveAll();
 }
 
 function applyPoints(delta, reason) {
   if (!isAdmin) return;
   var label = reason || (delta > 0 ? 'הוספה ידנית' : 'הורדה ידנית');
+  var affectedIndices = [];
   if (targetMode === 'ALL') {
-    for (var j = 0; j < kids.length; j++) {
-      kids[j].pts = Math.max(0, kids[j].pts + delta);
-    }
+    kids.forEach(function(k, i){ k.pts = Math.max(0, k.pts + delta); affectedIndices.push(i); });
     addHistoryEntry('כל הילדים', delta, label);
   } else if (typeof targetMode === 'number' && kids[targetMode]) {
     kids[targetMode].pts = Math.max(0, kids[targetMode].pts + delta);
+    affectedIndices.push(targetMode);
     addHistoryEntry(kids[targetMode].name, delta, label);
   }
   closePanels();
   drawAll();
+  affectedIndices.forEach(function(idx){
+    var card = document.querySelector('#kidsArea .card[data-idx="' + idx + '"]');
+    if (card) {
+      spawnDeltaBubble(card, delta);
+      var badge = card.querySelector('.pts');
+      if (badge) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+    }
+  });
+  if (delta > 0) launchConfetti();
   saveAll();
 }
 
 function changeCustomPts(sign) {
   if (!isAdmin) return;
-  var inp = document.getElementById('customNumIn');
-  var val = parseInt(inp.value, 10);
-  if (isNaN(val) || val <= 0) {
-    inp.style.borderColor = '#ef4444';
-    inp.focus();
-    return;
-  }
+  var inp = document.getElementById('customNumIn'), val = parseInt(inp.value, 10);
+  if (isNaN(val) || val <= 0) { inp.style.borderColor = '#ef4444'; inp.focus(); return; }
   applyPoints(val * sign, sign > 0 ? 'הוספה ידנית' : 'הורדה ידנית');
 }
 
 function drawBehs() {
-  var box = document.getElementById('behList');
-  box.innerHTML = '';
-  for (var i = 0; i < tasks.length; i++) {
-    (function(b) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'beh-btn';
-      btn.textContent = (b.e || '⭐') + ' ' + b.t + ' (+' + b.p + ')';
-      btn.onclick = function() {
-        applyPoints(b.p, (b.e ? b.e + ' ' : '') + b.t);
-      };
-      box.appendChild(btn);
-    })(tasks[i]);
-  }
+  var box = document.getElementById('behList'); box.innerHTML = '';
+  tasks.forEach(function(b){
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'beh-card';
+    card.innerHTML =
+      '<span class="beh-card-pts">+' + b.p + '</span>' +
+      '<div class="beh-card-ico">' + (b.e || '⭐') + '</div>' +
+      '<div class="beh-card-title">' + b.t + '</div>';
+    card.onclick = function(){ applyPoints(b.p, (b.e ? b.e + ' ' : '') + b.t); };
+    box.appendChild(card);
+  });
 }
 
 function drawAll() {
-  var total = 0;
-  for (var i = 0; i < kids.length; i++) {
-    total += kids[i].pts;
-  }
+  var total = kids.reduce(function(s,k){ return s + k.pts; }, 0);
   document.getElementById('cnt').textContent = kids.length;
   var sb = document.getElementById('sumBadge');
-  sb.textContent = total;
-  sb.className = (total === 0) ? 'pts zero' : 'pts';
+  sb.textContent = total; sb.className = total === 0 ? 'pts zero' : 'pts';
 
-  var area = document.getElementById('kidsArea');
-  area.innerHTML = '';
-  for (var i = 0; i < kids.length; i++) {
-    (function(idx) {
-      var k = kids[idx];
-      var isNew = !!newlyAddedKidNames[k.name];
-      var card = document.createElement('div');
-      card.className = (isAdmin ? 'card' : 'card readonly') + (isNew ? ' kid-enter' : '');
-      if (isAdmin) {
-        card.onclick = function() { openKidPts(idx); };
-      }
+  var area = document.getElementById('kidsArea'); area.innerHTML = '';
+  kids.forEach(function(k, idx){
+    var isNew = !!newlyAddedKidNames[k.name];
+    var card = document.createElement('div');
+    card.dataset.idx = idx;
+    card.className = (isAdmin ? 'card' : 'card readonly') + (isNew ? ' kid-enter' : '');
+    if (isAdmin) card.onclick = function(){ openKidPts(idx); };
 
-      var pts = document.createElement('span');
-      pts.className = (k.pts === 0) ? 'pts zero' : 'pts';
-      pts.textContent = k.pts;
+    var pts = document.createElement('span');
+    pts.className = k.pts === 0 ? 'pts zero' : 'pts';
+    pts.textContent = k.pts;
+    card.appendChild(pts);
 
-      var ava = document.createElement('div');
-      ava.className = 'ava-emoji';
-      ava.textContent = k.skin || '🎮';
+    if (isAdmin) {
+      var tools = document.createElement('div');
+      tools.className = 'card-tools';
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.className = 'tool-btn'; editBtn.title = 'ערוך מפלצת'; editBtn.textContent = '✏️';
+      editBtn.onclick = function(e){ e.stopPropagation(); openAddBox(idx); };
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'tool-btn del'; delBtn.title = 'מחק'; delBtn.textContent = '✕';
+      delBtn.onclick = function(e){ delKid(e, idx); };
+      tools.appendChild(editBtn); tools.appendChild(delBtn);
+      card.appendChild(tools);
+    }
 
-      var nm = document.createElement('div');
-      nm.className = 'kid-name';
-      nm.textContent = k.name;
+    var wrap = document.createElement('div');
+    wrap.className = 'monster-wrap';
+    wrap.innerHTML = renderMonsterSVG(k);
 
-      card.appendChild(pts);
-      if (isAdmin) {
-        var del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'del';
-        del.textContent = '✕';
-        del.onclick = function(e) { delKid(e, idx); };
-        card.appendChild(del);
-      }
-      card.appendChild(ava);
-      card.appendChild(nm);
+    var nm = document.createElement('div');
+    nm.className = 'kid-name';
+    nm.textContent = k.name;
 
-      if (isNew) {
-        var pill = document.createElement('span');
-        pill.className = 'new-pill';
-        pill.textContent = 'חדש!';
-        card.appendChild(pill);
-        setTimeout(function() {
-          delete newlyAddedKidNames[k.name];
-          card.classList.remove('kid-enter');
-          if (pill.parentNode) pill.parentNode.removeChild(pill);
-        }, 2600);
-      }
+    card.appendChild(wrap);
+    card.appendChild(nm);
 
-      area.appendChild(card);
-    })(i);
-  }
+    if (isNew) {
+      var pill = document.createElement('span'); pill.className = 'new-pill'; pill.textContent = 'חדש!';
+      card.appendChild(pill);
+      setTimeout(function(){ delete newlyAddedKidNames[k.name]; card.classList.remove('kid-enter'); if (pill.parentNode) pill.parentNode.removeChild(pill); }, 2600);
+    }
+    area.appendChild(card);
+  });
 }
 
 initTheme();
@@ -977,17 +892,8 @@ updateRoleUI();
 drawAll();
 loadFromCloud(false);
 
-if (CLOUD_CONFIG.autoSyncMs > 0) {
-  setInterval(function() {
-    loadFromCloud(true);
-  }, CLOUD_CONFIG.autoSyncMs);
-}
-
-document.addEventListener('visibilitychange', function() {
-  if (document.visibilityState === 'visible') {
-    loadFromCloud(true);
-  }
-});
+if (CLOUD_CONFIG.autoSyncMs > 0) setInterval(function(){ loadFromCloud(true); }, CLOUD_CONFIG.autoSyncMs);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') loadFromCloud(true); });
 </script>
 </body>
 </html>
