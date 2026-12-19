@@ -59,13 +59,17 @@ input:focus,select:focus{border-color:var(--brand)}
 .tool-btn.del:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
 
 /* Monster SVG animation */
-.monster-wrap{width:92px;height:92px;display:flex;align-items:center;justify-content:center;position:relative}
-.monster-svg{width:88px;height:88px;overflow:visible;animation:monsterFloat 3.2s ease-in-out infinite}
+.monster-wrap{width:98px;height:98px;display:flex;align-items:center;justify-content:center;position:relative}
+.monster-svg{width:96px;height:96px;overflow:visible;animation:monsterFloat 3.2s ease-in-out infinite}
 .card:hover .monster-svg{animation:monsterWiggle .65s ease-in-out infinite}
 @keyframes monsterFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
 @keyframes monsterWiggle{0%,100%{transform:rotate(-4deg) scale(1.06)}50%{transform:rotate(4deg) scale(1.08)}}
 .monster-blink{transform-origin:center;animation:eyeBlink 4.5s infinite}
 @keyframes eyeBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.monster-arm-l{transform-origin:24px 66px;animation:armWaveL 2.8s ease-in-out infinite}
+.monster-arm-r{transform-origin:76px 66px;animation:armWaveR 2.8s ease-in-out infinite}
+@keyframes armWaveL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(10deg)}}
+@keyframes armWaveR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-10deg)}}
 
 /* Floating points bubble */
 .float-delta{position:absolute;top:24%;left:50%;transform:translate(-50%,0);font-weight:900;font-size:24px;padding:4px 12px;border-radius:999px;pointer-events:none;z-index:20;animation:floatUp .95s ease-out forwards;text-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -76,7 +80,7 @@ input:focus,select:focus{border-color:var(--brand)}
 /* Panels / Modals */
 .panel{background:var(--surface);max-width:480px;margin:18px auto 0;padding:22px;border-radius:24px;border:2px solid #3b82f6;text-align:center;display:none;box-shadow:0 22px 45px -15px rgba(15,23,42,.22);animation:panelIn .24s cubic-bezier(.22,1,.36,1)}
 @keyframes panelIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
-.panel.wide{max-width:740px;text-align:right}
+.panel.wide{max-width:780px;text-align:right}
 .panel.green{border-color:#10b981}
 .panel.slate{border-color:#64748b}
 .panel.purple{border-color:#8b5cf6}
@@ -85,14 +89,14 @@ input:focus,select:focus{border-color:var(--brand)}
 .panel-close:hover{background:#e2e8f0}
 
 /* Avatar Customizer */
-.customizer-grid{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;margin:14px 0;text-align:right}
-.preview-box{background:var(--surface-2);border:2px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.pick-label{font-size:12px;font-weight:800;color:var(--muted);margin:8px 0 5px}
-.chip-row{display:flex;gap:8px;flex-wrap:wrap}
-.color-dot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}
+.customizer-grid{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:14px 0;text-align:right}
+.preview-box{background:var(--surface-2);border:2px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:82px}
+.pick-label{font-size:12px;font-weight:800;color:var(--muted);margin:9px 0 5px}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.color-dot{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}
 .color-dot:hover{transform:scale(1.12)}
 .color-dot.sel{border-color:#0f172a;box-shadow:0 0 0 2px #fff,0 0 0 4px #2563eb}
-.style-chip{padding:6px 11px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.style-chip{padding:6px 10px;border-radius:12px;border:2px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
 .style-chip.sel{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
 
 /* ClassDojo-style Behavior Cards Modal */
@@ -169,10 +173,11 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
 
 @media (max-width:640px){
   .customizer-grid{grid-template-columns:1fr;text-align:center}
+  .preview-box{position:static}
   .chip-row{justify-content:center}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
   .card{min-height:152px;padding:14px 8px 12px;border-radius:18px}
-  .monster-wrap,.monster-svg{width:74px;height:74px}
+  .monster-wrap,.monster-svg{width:78px;height:78px}
   .emoji-picker{grid-template-columns:repeat(6,1fr)}
 }
 </style>
@@ -254,8 +259,16 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
       <div class="chip-row" id="colorChips"></div>
       <div class="pick-label">צורת מפלצת</div>
       <div class="chip-row" id="bodyChips"></div>
+      <div class="pick-label">פרווה</div>
+      <div class="chip-row" id="furChips"></div>
+      <div class="pick-label">בטן / דוגמה</div>
+      <div class="chip-row" id="bellyChips"></div>
       <div class="pick-label">עיניים</div>
       <div class="chip-row" id="eyeChips"></div>
+      <div class="pick-label">פה</div>
+      <div class="chip-row" id="mouthChips"></div>
+      <div class="pick-label">רגליים וזרועות</div>
+      <div class="chip-row" id="limbsChips"></div>
       <div class="pick-label">כובע / אביזר</div>
       <div class="chip-row" id="hatChips"></div>
     </div>
@@ -341,13 +354,42 @@ var BODY_STYLES = [
   { id: 'boxy', label: 'קובייתי' },
   { id: 'pear', label: 'אגס' }
 ];
+var FUR_STYLES = [
+  { id: 'smooth', label: 'חלק' },
+  { id: 'fluffy', label: 'פרווה רכה' },
+  { id: 'spiky', label: 'קוצני' },
+  { id: 'tufts', label: 'ציציות בצד' }
+];
+var BELLY_STYLES = [
+  { id: 'none', label: 'ללא' },
+  { id: 'patch', label: 'בטן בהירה' },
+  { id: 'stripes', label: 'פסים' },
+  { id: 'target', label: 'עיגול מטרה' },
+  { id: 'spots', label: 'נקודות' },
+  { id: 'heart', label: 'לב' }
+];
 var EYE_STYLES = [
   { id: 'cyclops', label: 'עין אחת' },
   { id: 'twin', label: 'שתי עיניים' },
+  { id: 'triple', label: 'שלוש עיניים' },
   { id: 'cool', label: 'משקפיים' },
   { id: 'sleepy', label: 'מנומנם' },
   { id: 'starry', label: 'כוכבים' },
   { id: 'happy', label: 'שמח' }
+];
+var MOUTH_STYLES = [
+  { id: 'smile', label: 'חיוך' },
+  { id: 'fangs', label: 'ניבים' },
+  { id: 'tongue', label: 'לשון בחוץ' },
+  { id: 'grumpy', label: 'זעוף' },
+  { id: 'surprised', label: 'מופתע' },
+  { id: 'smirk', label: 'חיוך שובב' }
+];
+var LIMB_STYLES = [
+  { id: 'classic', label: 'רגליים קלאסיות' },
+  { id: 'arms', label: 'ידיים מנופפות' },
+  { id: 'full', label: 'ידיים + רגליים' },
+  { id: 'tentacles', label: 'זרועות תמנון' }
 ];
 var HAT_STYLES = [
   { id: 'none', label: 'ללא' },
@@ -374,107 +416,232 @@ var targetMode = null;
 var draftAvatar = {
   color: '#3b82f6',
   body: 'round',
+  fur: 'fluffy',
+  belly: 'patch',
   eyes: 'cyclops',
+  mouth: 'fangs',
+  limbs: 'full',
   hat: 'chef',
   skin: '🎮'
 };
 
-function renderMonsterSVG(avatar) {
+function shadeHex(hex, percent) {
+  var h = (hex || '#3b82f6').replace('#', '');
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var num = parseInt(h, 16);
+  var r = Math.min(255, Math.max(0, (num >> 16) + percent));
+  var g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + percent));
+  var b = Math.min(255, Math.max(0, (num & 0x0000FF) + percent));
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+function renderMonsterSVG(avatar, uid) {
   var av = avatar || {};
   var color = av.color || (av.skin === '🌙' ? '#8b5cf6' : '#3b82f6');
+  var lightCol = shadeHex(color, 38);
+  var darkCol = shadeHex(color, -34);
   var body = av.body || 'round';
+  var fur = av.fur || 'smooth';
+  var belly = av.belly || 'none';
   var eyes = av.eyes || (av.skin === '🌙' ? 'cool' : 'cyclops');
+  var mouth = av.mouth || 'smile';
+  var limbs = av.limbs || 'classic';
   var hat = av.hat || 'none';
+  var gradId = 'mg_' + (uid || Math.random().toString(36).slice(2, 8));
 
   var bodyPath;
   if (body === 'tall') {
-    bodyPath = 'M30,86 L30,36 C30,20 70,20 70,36 L70,86 C70,92 30,92 30,86 Z';
+    bodyPath = 'M30,84 L30,36 C30,19 70,19 70,36 L70,84 C70,90 30,90 30,84 Z';
   } else if (body === 'chonk') {
-    bodyPath = 'M18,88 C16,52 24,28 50,28 C76,28 84,52 82,88 Z';
+    bodyPath = 'M17,85 C15,50 24,26 50,26 C76,26 85,50 83,85 Z';
   } else if (body === 'blob') {
-    bodyPath = 'M22,88 C14,68 22,42 40,30 C46,20 54,20 60,30 C78,42 86,68 78,88 Z';
+    bodyPath = 'M21,85 C13,66 22,41 40,29 C46,19 54,19 60,29 C78,41 87,66 79,85 Z';
   } else if (body === 'boxy') {
-    bodyPath = 'M24,88 L24,36 C24,28 32,24 50,24 C68,24 76,28 76,36 L76,88 C76,92 24,92 24,88 Z';
+    bodyPath = 'M23,85 L23,35 C23,27 32,23 50,23 C68,23 77,27 77,35 L77,85 C77,90 23,90 23,85 Z';
   } else if (body === 'pear') {
-    bodyPath = 'M20,88 C16,66 30,52 34,34 C36,24 64,24 66,34 C70,52 84,66 80,88 Z';
+    bodyPath = 'M19,86 C15,65 30,51 34,33 C36,23 64,23 66,33 C70,51 85,65 81,86 Z';
   } else {
-    bodyPath = 'M24,88 C22,45 30,26 50,26 C70,26 78,45 76,88 Z';
+    bodyPath = 'M23,86 C21,44 30,25 50,25 C70,25 79,44 77,86 Z';
+  }
+
+  var furSvg = '';
+  if (fur === 'fluffy') {
+    furSvg =
+      '<g fill="url(#' + gradId + ')" stroke="#0f172a" stroke-width="2.4">' +
+        '<circle cx="24" cy="48" r="6"/><circle cx="20" cy="61" r="6.5"/><circle cx="22" cy="75" r="6"/>' +
+        '<circle cx="76" cy="48" r="6"/><circle cx="80" cy="61" r="6.5"/><circle cx="78" cy="75" r="6"/>' +
+        '<circle cx="38" cy="25" r="5.5"/><circle cx="50" cy="22" r="6"/><circle cx="62" cy="25" r="5.5"/>' +
+      '</g>';
+  } else if (fur === 'spiky') {
+    furSvg =
+      '<g fill="' + lightCol + '" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">' +
+        '<polygon points="22,42 12,38 24,52"/><polygon points="20,64 9,66 23,74"/>' +
+        '<polygon points="78,42 88,38 76,52"/><polygon points="80,64 91,66 77,74"/>' +
+        '<polygon points="36,26 32,14 45,23"/><polygon points="64,26 68,14 55,23"/>' +
+      '</g>';
+  } else if (fur === 'tufts') {
+    furSvg =
+      '<path d="M23,55 Q12,48 16,60 Q10,66 22,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<path d="M77,55 Q88,48 84,60 Q90,66 78,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/>';
+  }
+
+  var limbsSvg = '';
+  if (limbs === 'classic' || limbs === 'full') {
+    limbsSvg +=
+      '<rect x="34" y="81" width="10" height="12" rx="5" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.5"/>' +
+      '<rect x="56" y="81" width="10" height="12" rx="5" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.5"/>';
+  }
+  if (limbs === 'arms' || limbs === 'full') {
+    limbsSvg +=
+      '<g class="monster-arm-l"><path d="M24,62 Q10,56 12,44" fill="none" stroke="' + darkCol + '" stroke-width="7.5" stroke-linecap="round"/><path d="M24,62 Q10,56 12,44" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/></g>' +
+      '<g class="monster-arm-r"><path d="M76,62 Q90,56 88,44" fill="none" stroke="' + darkCol + '" stroke-width="7.5" stroke-linecap="round"/><path d="M76,62 Q90,56 88,44" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/></g>';
+  }
+  if (limbs === 'tentacles') {
+    limbsSvg +=
+      '<g fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2">' +
+        '<path d="M26,82 Q22,95 30,96 Q36,94 35,84 Z"/>' +
+        '<path d="M40,84 Q38,97 46,97 Q51,95 50,85 Z"/>' +
+        '<path d="M54,84 Q53,97 61,97 Q66,95 64,84 Z"/>' +
+        '<path d="M67,82 Q68,95 75,95 Q79,92 75,82 Z"/>' +
+      '</g>';
+  }
+
+  var bellySvg = '';
+  if (belly === 'patch') {
+    bellySvg = '<ellipse cx="50" cy="75" rx="18" ry="12" fill="rgba(255,255,255,.32)"/>';
+  } else if (belly === 'stripes') {
+    bellySvg =
+      '<g stroke="rgba(255,255,255,.45)" stroke-width="3.5" stroke-linecap="round">' +
+        '<line x1="35" y1="71" x2="65" y2="71"/><line x1="38" y1="78" x2="62" y2="78"/>' +
+      '</g>';
+  } else if (belly === 'target') {
+    bellySvg =
+      '<circle cx="50" cy="75" r="11" fill="#fff" stroke="#ef4444" stroke-width="3"/>' +
+      '<circle cx="50" cy="75" r="4.5" fill="#ef4444"/>';
+  } else if (belly === 'spots') {
+    bellySvg =
+      '<g fill="rgba(255,255,255,.5)">' +
+        '<circle cx="40" cy="72" r="3.2"/><circle cx="52" cy="78" r="3.8"/><circle cx="60" cy="71" r="2.8"/>' +
+      '</g>';
+  } else if (belly === 'heart') {
+    bellySvg = '<path d="M50,83 C41,77 38,70 43,67 C46,65 49,67 50,70 C51,67 54,65 57,67 C62,70 59,77 50,83 Z" fill="#fb7185" stroke="#fff" stroke-width="1.4"/>';
   }
 
   var eyesSvg = '';
   if (eyes === 'cyclops') {
     eyesSvg =
       '<g class="monster-blink">' +
-        '<circle cx="50" cy="52" r="13" fill="#fff" stroke="#0f172a" stroke-width="3"/>' +
-        '<circle cx="52" cy="52" r="6" fill="#0f172a"/>' +
-        '<circle cx="54" cy="49" r="2.2" fill="#fff"/>' +
+        '<circle cx="50" cy="49" r="13.5" fill="#fff" stroke="#0f172a" stroke-width="3"/>' +
+        '<circle cx="52" cy="49" r="6.2" fill="#0f172a"/>' +
+        '<circle cx="54.5" cy="46" r="2.3" fill="#fff"/>' +
+      '</g>';
+  } else if (eyes === 'triple') {
+    eyesSvg =
+      '<g class="monster-blink">' +
+        '<circle cx="50" cy="36" r="7.5" fill="#fff" stroke="#0f172a" stroke-width="2.4"/><circle cx="50" cy="36" r="3.6" fill="#0f172a"/>' +
+        '<circle cx="37" cy="51" r="8.5" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><circle cx="38" cy="51" r="4.2" fill="#0f172a"/>' +
+        '<circle cx="63" cy="51" r="8.5" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><circle cx="62" cy="51" r="4.2" fill="#0f172a"/>' +
       '</g>';
   } else if (eyes === 'cool') {
     eyesSvg =
-      '<rect x="28" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
-      '<rect x="53" y="44" width="19" height="13" rx="4" fill="#0f172a"/>' +
-      '<line x1="47" y1="49" x2="53" y2="49" stroke="#0f172a" stroke-width="3"/>';
+      '<rect x="27" y="42" width="20" height="13" rx="4" fill="#0f172a"/>' +
+      '<rect x="53" y="42" width="20" height="13" rx="4" fill="#0f172a"/>' +
+      '<line x1="47" y1="47" x2="53" y2="47" stroke="#0f172a" stroke-width="3.2"/>' +
+      '<line x1="31" y1="45" x2="37" y2="52" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';
   } else if (eyes === 'sleepy') {
     eyesSvg =
-      '<path d="M31,53 Q39,59 47,53" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M53,53 Q61,59 69,53" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+      '<path d="M30,50 Q38,57 46,50" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M54,50 Q62,57 70,50" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
   } else if (eyes === 'starry') {
     eyesSvg =
-      '<polygon points="39,43 41.8,49 48,49.5 43.2,53.5 44.7,60 39,56.4 33.3,60 34.8,53.5 30,49.5 36.2,49" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>' +
-      '<polygon points="61,43 63.8,49 70,49.5 65.2,53.5 66.7,60 61,56.4 55.3,60 56.8,53.5 52,49.5 58.2,49" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>';
+      '<polygon points="39,40 41.8,46 48,46.5 43.2,50.5 44.7,57 39,53.4 33.3,57 34.8,50.5 30,46.5 36.2,46" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<polygon points="61,40 63.8,46 70,46.5 65.2,50.5 66.7,57 61,53.4 55.3,57 56.8,50.5 52,46.5 58.2,46" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>';
   } else if (eyes === 'happy') {
     eyesSvg =
-      '<path d="M31,55 Q39,45 47,55" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M53,55 Q61,45 69,55" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+      '<path d="M30,52 Q38,42 46,52" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M54,52 Q62,42 70,52" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
   } else {
     eyesSvg =
       '<g class="monster-blink">' +
-        '<circle cx="39" cy="52" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
-        '<circle cx="61" cy="52" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
-        '<circle cx="40" cy="52" r="4.5" fill="#0f172a"/>' +
-        '<circle cx="62" cy="52" r="4.5" fill="#0f172a"/>' +
+        '<circle cx="39" cy="49" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
+        '<circle cx="61" cy="49" r="9" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>' +
+        '<circle cx="40" cy="49" r="4.5" fill="#0f172a"/>' +
+        '<circle cx="62" cy="49" r="4.5" fill="#0f172a"/>' +
       '</g>';
+  }
+
+  var mouthSvg = '';
+  if (mouth === 'fangs') {
+    mouthSvg =
+      '<path d="M35,66 Q50,79 65,66 Z" fill="#3b0712" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<polygon points="40,66 44,73 48,66" fill="#fff"/>' +
+      '<polygon points="52,66 56,73 60,66" fill="#fff"/>';
+  } else if (mouth === 'tongue') {
+    mouthSvg =
+      '<path d="M36,67 Q50,77 64,67" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M45,70 Q50,82 56,70 Z" fill="#fb7185" stroke="#0f172a" stroke-width="2"/>';
+  } else if (mouth === 'grumpy') {
+    mouthSvg =
+      '<path d="M35,73 Q50,64 65,73" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<line x1="32" y1="38" x2="45" y2="43" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="68" y1="38" x2="55" y2="43" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>';
+  } else if (mouth === 'surprised') {
+    mouthSvg = '<ellipse cx="50" cy="70" rx="6.5" ry="8" fill="#3b0712" stroke="#0f172a" stroke-width="2.5"/>';
+  } else if (mouth === 'smirk') {
+    mouthSvg = '<path d="M38,70 Q52,75 64,65" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
+  } else {
+    mouthSvg = '<path d="M37,66 Q50,78 63,66" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>';
   }
 
   var hatSvg = '';
   if (hat === 'chef') {
     hatSvg =
-      '<path d="M32,30 C22,30 20,16 32,14 C36,6 64,6 68,14 C80,16 78,30 68,30 Z" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>' +
-      '<rect x="33" y="25" width="34" height="8" rx="3" fill="#e2e8f0"/>';
+      '<path d="M32,29 C22,29 20,15 32,13 C36,5 64,5 68,13 C80,15 78,29 68,29 Z" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>' +
+      '<rect x="33" y="24" width="34" height="8" rx="3" fill="#e2e8f0"/>';
   } else if (hat === 'crown') {
-    hatSvg = '<polygon points="28,31 32,12 44,23 50,9 56,23 68,12 72,31" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>';
+    hatSvg = '<polygon points="28,30 32,11 44,22 50,8 56,22 68,11 72,30" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>';
   } else if (hat === 'horns') {
     hatSvg =
-      '<path d="M32,31 Q22,12 36,15 Q39,24 41,30 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
-      '<path d="M68,31 Q78,12 64,15 Q61,24 59,30 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>';
+      '<path d="M32,30 Q22,11 36,14 Q39,23 41,29 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
+      '<path d="M68,30 Q78,11 64,14 Q61,23 59,29 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>';
   } else if (hat === 'headphones') {
     hatSvg =
-      '<path d="M22,55 C22,22 78,22 78,55" fill="none" stroke="#1e293b" stroke-width="5"/>' +
-      '<rect x="15" y="45" width="11" height="22" rx="5" fill="#ef4444"/>' +
-      '<rect x="74" y="45" width="11" height="22" rx="5" fill="#ef4444"/>';
+      '<path d="M22,54 C22,21 78,21 78,54" fill="none" stroke="#1e293b" stroke-width="5"/>' +
+      '<rect x="15" y="44" width="11" height="22" rx="5" fill="#ef4444"/>' +
+      '<rect x="74" y="44" width="11" height="22" rx="5" fill="#ef4444"/>';
   } else if (hat === 'wizard') {
     hatSvg =
-      '<polygon points="50,3 24,31 76,31" fill="#4f46e5" stroke="#312e81" stroke-width="2.5" stroke-linejoin="round"/>' +
-      '<rect x="20" y="28" width="60" height="6" rx="3" fill="#fbbf24"/>';
+      '<polygon points="50,2 24,30 76,30" fill="#4f46e5" stroke="#312e81" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<rect x="20" y="27" width="60" height="6" rx="3" fill="#fbbf24"/>';
   } else if (hat === 'halo') {
-    hatSvg = '<ellipse cx="50" cy="14" rx="22" ry="5.5" fill="none" stroke="#fde047" stroke-width="4.5"/>';
+    hatSvg = '<ellipse cx="50" cy="13" rx="22" ry="5.5" fill="none" stroke="#fde047" stroke-width="4.5"/>';
   } else if (hat === 'cap') {
     hatSvg =
-      '<path d="M28,31 C28,16 72,16 72,31 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
-      '<rect x="24" y="28" width="62" height="6" rx="3" fill="#dc2626"/>';
+      '<path d="M28,30 C28,15 72,15 72,30 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
+      '<rect x="24" y="27" width="62" height="6" rx="3" fill="#dc2626"/>';
   } else if (hat === 'sprout') {
     hatSvg =
-      '<path d="M50,27 L50,15" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<path d="M50,18 C40,8 30,13 42,22 Z" fill="#22c55e"/>' +
-      '<path d="M50,18 C60,8 70,13 58,22 Z" fill="#4ade80"/>';
+      '<path d="M50,26 L50,14" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M50,17 C40,7 30,12 42,21 Z" fill="#22c55e"/>' +
+      '<path d="M50,17 C60,7 70,12 58,21 Z" fill="#4ade80"/>';
   }
 
   return (
-    '<svg class="monster-svg" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<ellipse cx="50" cy="92" rx="26" ry="5" fill="rgba(15,23,42,.15)"/>' +
-      '<path d="' + bodyPath + '" fill="' + color + '" stroke="#0f172a" stroke-width="3"/>' +
+    '<svg class="monster-svg" viewBox="0 0 100 102" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + lightCol + '"/>' +
+          '<stop offset="65%" stop-color="' + color + '"/>' +
+          '<stop offset="100%" stop-color="' + darkCol + '"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="50" cy="97" rx="26" ry="4.5" fill="rgba(15,23,42,.15)"/>' +
+      limbsSvg +
+      furSvg +
+      '<path d="' + bodyPath + '" fill="url(#' + gradId + ')" stroke="#0f172a" stroke-width="3"/>' +
+      bellySvg +
       eyesSvg +
-      '<path d="M38,71 Q50,82 62,71" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>' +
+      mouthSvg +
       hatSvg +
     '</svg>'
   );
@@ -656,12 +823,16 @@ function buildCustomizerChips() {
     });
   }
   fillStyleChips('bodyChips', BODY_STYLES, 'body');
+  fillStyleChips('furChips', FUR_STYLES, 'fur');
+  fillStyleChips('bellyChips', BELLY_STYLES, 'belly');
   fillStyleChips('eyeChips', EYE_STYLES, 'eyes');
+  fillStyleChips('mouthChips', MOUTH_STYLES, 'mouth');
+  fillStyleChips('limbsChips', LIMB_STYLES, 'limbs');
   fillStyleChips('hatChips', HAT_STYLES, 'hat');
 }
 
 function updatePreview() {
-  document.getElementById('previewMonster').innerHTML = renderMonsterSVG(draftAvatar);
+  document.getElementById('previewMonster').innerHTML = renderMonsterSVG(draftAvatar, 'preview');
   var n = document.getElementById('nameIn').value.trim();
   document.getElementById('previewName').textContent = n || 'המפלצת שלי';
 }
@@ -679,7 +850,11 @@ function openAddBox(editIdx) {
     draftAvatar = {
       color: k.color || '#3b82f6',
       body: k.body || 'round',
+      fur: k.fur || 'smooth',
+      belly: k.belly || 'none',
       eyes: k.eyes || 'cyclops',
+      mouth: k.mouth || 'smile',
+      limbs: k.limbs || 'classic',
       hat: k.hat || 'none',
       skin: k.skin || '🎮'
     };
@@ -687,7 +862,7 @@ function openAddBox(editIdx) {
     document.getElementById('addBoxTitle').textContent = '✨ יצירת מפלצת לילד/ה';
     document.getElementById('saveKidBtn').textContent = 'צור מפלצת';
     inp.value = '';
-    draftAvatar = { color: '#3b82f6', body: 'round', eyes: 'cyclops', hat: 'chef', skin: '🎮' };
+    draftAvatar = { color: '#3b82f6', body: 'round', fur: 'fluffy', belly: 'patch', eyes: 'cyclops', mouth: 'fangs', limbs: 'full', hat: 'chef', skin: '🎮' };
   }
   buildCustomizerChips();
   updatePreview();
@@ -704,12 +879,18 @@ function saveKidFromBox() {
     kids[editingKidIdx].name = val;
     kids[editingKidIdx].color = draftAvatar.color;
     kids[editingKidIdx].body = draftAvatar.body;
+    kids[editingKidIdx].fur = draftAvatar.fur;
+    kids[editingKidIdx].belly = draftAvatar.belly;
     kids[editingKidIdx].eyes = draftAvatar.eyes;
+    kids[editingKidIdx].mouth = draftAvatar.mouth;
+    kids[editingKidIdx].limbs = draftAvatar.limbs;
     kids[editingKidIdx].hat = draftAvatar.hat;
   } else {
     kids.push({
       name: val, skin: draftAvatar.skin, pts: 0,
-      color: draftAvatar.color, body: draftAvatar.body, eyes: draftAvatar.eyes, hat: draftAvatar.hat
+      color: draftAvatar.color, body: draftAvatar.body, fur: draftAvatar.fur,
+      belly: draftAvatar.belly, eyes: draftAvatar.eyes, mouth: draftAvatar.mouth,
+      limbs: draftAvatar.limbs, hat: draftAvatar.hat
     });
     newlyAddedKidNames[val] = true;
     launchConfetti();
@@ -827,7 +1008,7 @@ function openKidPts(idx) {
   if (!isAdmin) return;
   targetMode = idx; closePanels();
   var k = kids[idx];
-  document.getElementById('dojoMonster').innerHTML = renderMonsterSVG(k);
+  document.getElementById('dojoMonster').innerHTML = renderMonsterSVG(k, 'dojo_' + idx);
   document.getElementById('dojoKidName').textContent = k.name;
   document.getElementById('dojoPtsBadge').textContent = k.pts;
   document.getElementById('ptsTitle').textContent = 'הענקת ניקוד עבור ' + k.name;
@@ -918,7 +1099,7 @@ function drawAll() {
 
     var wrap = document.createElement('div');
     wrap.className = 'monster-wrap';
-    wrap.innerHTML = renderMonsterSVG(k);
+    wrap.innerHTML = renderMonsterSVG(k, 'kid_' + idx);
 
     var nm = document.createElement('div');
     nm.className = 'kid-name';
