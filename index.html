@@ -38,6 +38,7 @@ input,select{padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;font-
 .panel.green{border-color:#10b981}
 .panel.slate{border-color:#64748b}
 .panel.purple{border-color:#8b5cf6}
+.panel.amber{border-color:#f59e0b}
 .skin-pick{display:flex;gap:12px;justify-content:center;margin:12px 0}
 .opt{border:3px solid #e2e8f0;border-radius:14px;padding:10px 18px;cursor:pointer;text-align:center;font-size:40px;background:#f8fafc}
 .opt.sel{border-color:#3b82f6;background:#eff6ff}
@@ -56,6 +57,29 @@ input,select{padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px;font-
 body.is-admin .admin-only{display:inline-block}
 body.is-admin .card.admin-only-card{display:flex}
 .admin-only-card{display:none}
+
+/* הנפשת כניסת ילד חדש */
+@keyframes kidPopIn{
+  0%{opacity:0;transform:scale(0.65) translateY(18px);box-shadow:0 0 0 0 rgba(59,130,246,0.55)}
+  60%{opacity:1;transform:scale(1.06) translateY(-4px);box-shadow:0 0 0 14px rgba(59,130,246,0)}
+  100%{opacity:1;transform:scale(1) translateY(0);box-shadow:0 0 0 0 rgba(59,130,246,0)}
+}
+.card.kid-enter{animation:kidPopIn 0.7s cubic-bezier(0.22,1,0.36,1) both;border-color:#3b82f6}
+.new-pill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#3b82f6;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:999px;pointer-events:none}
+
+/* עריכת משימות ובוחר אימוג'י */
+.task-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;margin-bottom:12px;max-height:150px;overflow-y:auto}
+.emoji-opt{border:2px solid transparent;background:#fff;border-radius:9px;font-size:21px;padding:5px 0;cursor:pointer;line-height:1.1}
+.emoji-opt:hover{border-color:#93c5fd;background:#eff6ff}
+.emoji-opt.sel{border-color:#f59e0b;background:#fef3c7}
+.task-list{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;max-height:260px;overflow-y:auto}
+.task-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #e2e8f0;gap:8px}
+.task-row:last-child{border-bottom:none}
+.task-title{font-weight:bold;font-size:14px;flex:1}
+.task-pts-pill{background:#dcfce7;color:#166534;font-weight:bold;font-size:12px;padding:3px 9px;border-radius:999px;direction:ltr}
+.task-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:bold;cursor:pointer}
+.task-del:hover{background:#fecaca}
 
 /* עיצוב היסטוריה */
 .hist-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
@@ -92,9 +116,14 @@ body.dark-mode .sync-txt,
 body.dark-mode .hist-meta,
 body.dark-mode .hist-empty{color:#94a3b8}
 body.dark-mode .role-badge.viewer{background:#334155;color:#e2e8f0}
-body.dark-mode .hist-list{background:#0f172a;border-color:#334155}
-body.dark-mode .hist-item{border-color:#1e293b}
+body.dark-mode .hist-list,
+body.dark-mode .task-list,
+body.dark-mode .emoji-picker{background:#0f172a;border-color:#334155}
+body.dark-mode .hist-item,
+body.dark-mode .task-row{border-color:#1e293b}
 body.dark-mode .hist-main{color:#f1f5f9}
+body.dark-mode .emoji-opt{background:#1e293b;color:#f8fafc}
+body.dark-mode .emoji-opt.sel{background:#92400e;border-color:#fbbf24}
 body.dark-mode .custom-box{border-color:#334155}
 
 @media (max-width: 600px){
@@ -114,6 +143,7 @@ body.dark-mode .custom-box{border-color:#334155}
   .opt{font-size:34px;padding:8px 14px}
   .beh-grid{grid-template-columns:1fr;gap:7px}
   .beh-btn{padding:10px;font-size:13px}
+  .emoji-picker{grid-template-columns:repeat(6,1fr)}
 }
 </style>
 </head>
@@ -126,6 +156,7 @@ body.dark-mode .custom-box{border-color:#334155}
     <span id="roleBadge" class="role-badge viewer">צפייה בלבד</span>
     <button type="button" id="themeBtn" class="btn-sm" onclick="toggleTheme()">🌙 מצב לילה</button>
     <button type="button" class="btn-sm" onclick="openHistoryBox()">📜 היסטוריה</button>
+    <button type="button" class="btn-sm admin-only" onclick="openTasksBox()">🛠️ עריכת משימות</button>
     <button type="button" id="authBtn" class="btn-sm" onclick="openAuthBox()">כניסת מנהל</button>
     <button type="button" id="logoutBtn" class="btn-sm admin-only" onclick="logoutAdmin()">יציאה למצב צפייה</button>
     <button type="button" class="btn-sm admin-only" onclick="openKeyBox()">מפתח כתיבה</button>
@@ -151,6 +182,19 @@ body.dark-mode .custom-box{border-color:#334155}
     <button type="button" class="btn" onclick="saveWriteKeyFromBox()">שמור</button>
   </div>
   <div id="keyMsg" class="msg"></div>
+</div>
+
+<div class="panel wide amber" id="tasksBox">
+  <button type="button" onclick="closePanels()" style="float:left;border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+  <h3 style="margin:0 0 8px">🛠️ עריכת משימות וניקוד</h3>
+  <div class="task-form">
+    <input type="text" id="taskNameIn" placeholder="שם המשימה..." style="flex:2" onkeypress="if(event.key==='Enter') addTaskNow()">
+    <input type="number" id="taskPtsIn" placeholder="נק׳" min="1" value="1" style="width:82px;text-align:center">
+    <button type="button" class="btn" onclick="addTaskNow()">הוסף משימה</button>
+  </div>
+  <div class="emoji-picker" id="taskEmojiPicker"></div>
+  <div id="taskMsg" class="msg"></div>
+  <div class="task-list" id="taskList"></div>
 </div>
 
 <div class="panel wide purple" id="historyBox">
@@ -216,18 +260,29 @@ var WRITE_KEY_STORAGE = 'hb_admin_write_key_v1';
 var THEME_STORAGE = 'hb_theme_mode_v1';
 var MAX_HISTORY_ITEMS = 100;
 
+var DEFAULT_BEHS = [
+  { e: '🗑️', t: 'לזרוק זבל', p: 1 },
+  { e: '🧹', t: 'לנקות ולסדר את כל הבית', p: 2 },
+  { e: '🍽️', t: 'שטיפת כלים צד אחד', p: 1 },
+  { e: '🧺', t: 'לפנות מדיח', p: 1 },
+  { e: '👕', t: 'לעשות כביסה', p: 1 }
+];
+
+var EMOJI_CHOICES = [
+  '🧹','🗑️','🍽️','🧺','👕','🛏️','🧸','📚','✏️','🎒','🐶','🐱',
+  '🪴','🚿','🪥','🍎','🥗','🥛','⏰','🚲','⚽','🧩','🎨','🎵',
+  '⭐','🌟','🏆','💎','🔥','✅','💪','🙏','🛒','📦','🧽','🪟',
+  '🚗','🐕','🌱','🧤','👟','🧥','🧃','🍳','🧊','🕯️','📌','🎯'
+];
+
 var kids = [];
+var tasks = DEFAULT_BEHS.slice();
 var historyLog = [];
+var newlyAddedKidNames = {};
 var isAdmin = false;
 var isSaving = false;
-var FIXED_BEHS = [
-  { t: 'לזרוק זבל', p: 1 },
-  { t: 'לנקות ולסדר את כל הבית', p: 2 },
-  { t: 'שטיפת כלים צד אחד', p: 1 },
-  { t: 'לפנות מדיח', p: 1 },
-  { t: 'לעשות כביסה', p: 1 }
-];
 var curSkin = '🎮';
+var curTaskEmoji = '🧹';
 var targetMode = null;
 
 function isBinConfigured() {
@@ -300,12 +355,30 @@ function getBinUrl() {
 }
 
 function isEditingPanelOpen() {
-  var ids = ['authBox', 'keyBox', 'addBox', 'ptsBox', 'historyBox'];
+  var ids = ['authBox', 'keyBox', 'addBox', 'ptsBox', 'historyBox', 'tasksBox'];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (el && el.style.display === 'block') return true;
   }
   return false;
+}
+
+function normalizeTasks(raw) {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return DEFAULT_BEHS.slice();
+  }
+  var out = [];
+  for (var i = 0; i < raw.length; i++) {
+    var item = raw[i] || {};
+    var p = parseInt(item.p, 10);
+    if (!item.t) continue;
+    out.push({
+      e: item.e || '⭐',
+      t: String(item.t),
+      p: isNaN(p) || p <= 0 ? 1 : p
+    });
+  }
+  return out.length ? out : DEFAULT_BEHS.slice();
 }
 
 function loadFromCloud(isBackground) {
@@ -336,17 +409,21 @@ function loadFromCloud(isBackground) {
     if (record && Array.isArray(record.kids)) {
       var nextKids = record.kids;
       var nextHist = Array.isArray(record.history) ? record.history : [];
+      var nextTasks = Array.isArray(record.tasks) ? normalizeTasks(record.tasks) : tasks;
       var changed = (JSON.stringify(nextKids) !== JSON.stringify(kids)) ||
-                    (JSON.stringify(nextHist) !== JSON.stringify(historyLog));
+                    (JSON.stringify(nextHist) !== JSON.stringify(historyLog)) ||
+                    (JSON.stringify(nextTasks) !== JSON.stringify(tasks));
       if (changed) {
         kids = nextKids;
         historyLog = nextHist;
+        tasks = nextTasks;
         drawAll();
       }
       setSyncStatus('מסונכרן עם הענן');
     } else {
       kids = [];
       historyLog = [];
+      tasks = DEFAULT_BEHS.slice();
       drawAll();
       setSyncStatus('אין נתונים בענן');
     }
@@ -374,7 +451,7 @@ function saveAll() {
       'Content-Type': 'application/json',
       'X-Access-Key': wk
     },
-    body: JSON.stringify({ kids: kids, history: historyLog })
+    body: JSON.stringify({ kids: kids, history: historyLog, tasks: tasks })
   })
   .then(function(res) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -411,8 +488,116 @@ function closePanels() {
   document.getElementById('addBox').style.display = 'none';
   document.getElementById('ptsBox').style.display = 'none';
   document.getElementById('historyBox').style.display = 'none';
+  document.getElementById('tasksBox').style.display = 'none';
 }
 
+/* --- ניהול משימות --- */
+function openTasksBox() {
+  if (!isAdmin) return;
+  closePanels();
+  document.getElementById('taskNameIn').value = '';
+  document.getElementById('taskPtsIn').value = '1';
+  document.getElementById('taskMsg').textContent = '';
+  drawEmojiPicker();
+  drawTaskList();
+  document.getElementById('tasksBox').style.display = 'block';
+  document.getElementById('taskNameIn').focus();
+}
+
+function drawEmojiPicker() {
+  var picker = document.getElementById('taskEmojiPicker');
+  picker.innerHTML = '';
+  for (var i = 0; i < EMOJI_CHOICES.length; i++) {
+    (function(em) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'emoji-opt' + (curTaskEmoji === em ? ' sel' : '');
+      btn.textContent = em;
+      btn.onclick = function() {
+        curTaskEmoji = em;
+        drawEmojiPicker();
+      };
+      picker.appendChild(btn);
+    })(EMOJI_CHOICES[i]);
+  }
+}
+
+function addTaskNow() {
+  if (!isAdmin) return;
+  var nameIn = document.getElementById('taskNameIn');
+  var ptsIn = document.getElementById('taskPtsIn');
+  var msg = document.getElementById('taskMsg');
+  var title = nameIn.value.trim();
+  var pts = parseInt(ptsIn.value, 10);
+
+  if (!title) {
+    msg.className = 'msg err';
+    msg.textContent = 'יש להזין שם למשימה';
+    nameIn.focus();
+    return;
+  }
+  if (isNaN(pts) || pts <= 0) {
+    msg.className = 'msg err';
+    msg.textContent = 'הניקוד חייב להיות מספר חיובי';
+    ptsIn.focus();
+    return;
+  }
+
+  tasks.push({ e: curTaskEmoji || '⭐', t: title, p: pts });
+  nameIn.value = '';
+  ptsIn.value = '1';
+  msg.className = 'msg ok';
+  msg.textContent = 'המשימה נוספה';
+  drawTaskList();
+  saveAll();
+}
+
+function delTask(idx) {
+  if (!isAdmin) return;
+  tasks.splice(idx, 1);
+  drawTaskList();
+  saveAll();
+}
+
+function drawTaskList() {
+  var list = document.getElementById('taskList');
+  list.innerHTML = '';
+  if (!tasks.length) {
+    var empty = document.createElement('div');
+    empty.className = 'hist-empty';
+    empty.textContent = 'אין משימות מוגדרות.';
+    list.appendChild(empty);
+    return;
+  }
+  for (var i = 0; i < tasks.length; i++) {
+    (function(idx) {
+      var item = tasks[idx];
+      var row = document.createElement('div');
+      row.className = 'task-row';
+
+      var title = document.createElement('span');
+      title.className = 'task-title';
+      title.textContent = (item.e || '⭐') + ' ' + item.t;
+
+      var pill = document.createElement('span');
+      pill.className = 'task-pts-pill';
+      pill.textContent = '+' + item.p;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'task-del';
+      del.textContent = 'הסר';
+      del.onclick = function() { delTask(idx); };
+
+      row.appendChild(title);
+      row.appendChild(pill);
+      row.appendChild(del);
+      list.appendChild(row);
+    })(i);
+  }
+}
+
+/* --- היסטוריה --- */
 function openHistoryBox() {
   closePanels();
   var filter = document.getElementById('histFilter');
@@ -624,6 +809,7 @@ function addKidNow() {
     return;
   }
   kids.push({ name: val, skin: curSkin, pts: 0 });
+  newlyAddedKidNames[val] = true;
   inp.value = '';
   closePanels();
   drawAll();
@@ -668,6 +854,10 @@ function openKidPts(idx) {
 function delKid(e, idx) {
   e.stopPropagation();
   if (!isAdmin) return;
+  var removed = kids[idx];
+  if (removed && removed.name) {
+    delete newlyAddedKidNames[removed.name];
+  }
   kids.splice(idx, 1);
   drawAll();
   saveAll();
@@ -705,17 +895,17 @@ function changeCustomPts(sign) {
 function drawBehs() {
   var box = document.getElementById('behList');
   box.innerHTML = '';
-  for (var i = 0; i < FIXED_BEHS.length; i++) {
+  for (var i = 0; i < tasks.length; i++) {
     (function(b) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'beh-btn';
-      btn.textContent = b.t + ' (+' + b.p + ')';
+      btn.textContent = (b.e || '⭐') + ' ' + b.t + ' (+' + b.p + ')';
       btn.onclick = function() {
-        applyPoints(b.p, b.t);
+        applyPoints(b.p, (b.e ? b.e + ' ' : '') + b.t);
       };
       box.appendChild(btn);
-    })(FIXED_BEHS[i]);
+    })(tasks[i]);
   }
 }
 
@@ -734,8 +924,9 @@ function drawAll() {
   for (var i = 0; i < kids.length; i++) {
     (function(idx) {
       var k = kids[idx];
+      var isNew = !!newlyAddedKidNames[k.name];
       var card = document.createElement('div');
-      card.className = isAdmin ? 'card' : 'card readonly';
+      card.className = (isAdmin ? 'card' : 'card readonly') + (isNew ? ' kid-enter' : '');
       if (isAdmin) {
         card.onclick = function() { openKidPts(idx); };
       }
@@ -763,6 +954,19 @@ function drawAll() {
       }
       card.appendChild(ava);
       card.appendChild(nm);
+
+      if (isNew) {
+        var pill = document.createElement('span');
+        pill.className = 'new-pill';
+        pill.textContent = 'חדש!';
+        card.appendChild(pill);
+        setTimeout(function() {
+          delete newlyAddedKidNames[k.name];
+          card.classList.remove('kid-enter');
+          if (pill.parentNode) pill.parentNode.removeChild(pill);
+        }, 2600);
+      }
+
       area.appendChild(card);
     })(i);
   }
