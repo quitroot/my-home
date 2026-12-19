@@ -96,11 +96,13 @@ input:focus,select:focus{border-color:var(--brand)}
 .panel.amber{border-color:#f59e0b}
 .panel-close{float:left;border:none;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;font-weight:bold}
 .panel-close:hover{background:#e2e8f0}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}
 
 /* Avatar Customizer */
 .customizer-grid{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:14px 0;text-align:right}
 .preview-box{background:var(--surface-2);border:2px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:82px}
 .pick-label{font-size:12px;font-weight:800;color:var(--muted);margin:9px 0 5px}
+.pin-box{background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:10px}
 .chip-row{display:flex;gap:7px;flex-wrap:wrap}
 .color-dot{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}
 .color-dot:hover{transform:scale(1.12)}
@@ -131,8 +133,10 @@ input:focus,select:focus{border-color:var(--brand)}
 .shop-price-old{text-decoration:line-through;color:var(--muted);font-size:12px}
 .shop-price-now{background:#ede9fe;color:#5b21b6;font-weight:900;font-size:13px;padding:2px 9px;border-radius:999px}
 .shop-buy-btn{width:100%;margin-top:auto;padding:8px 10px;border:none;border-radius:11px;background:#7c3aed;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
-.shop-buy-btn:hover{background:#6d28d9}
-.shop-del-btn{position:absolute;top:8px;left:8px;border:none;background:#fee2e2;color:#b91c1c;border-radius:50%;width:24px;height:24px;font-size:11px;cursor:pointer;font-weight:800}
+.shop-buy-btn:hover:not(:disabled){background:#6d28d9}
+.shop-buy-btn:disabled{opacity:.5;cursor:not-allowed}
+.shop-del-btn{position:absolute;top:8px;left:8px;border:none;background:#fee2e2;color:#b91c1c;border-radius:50%;width:26px;height:26px;font-size:12px;cursor:pointer;font-weight:800;z-index:2}
+.shop-del-btn:hover{background:#fecaca}
 
 .custom-box{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border);display:flex;gap:8px;justify-content:center;align-items:center}
 .icon-btn{border:2px solid var(--border);background:var(--surface-2);border-radius:14px;width:48px;height:46px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
@@ -265,8 +269,8 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
   <h3 style="margin:0 0 6px">🛒 חנות הבית</h3>
 
   <div class="shop-buyer-bar">
-    <select id="shopKidSelect" style="flex:1;min-width:140px" onchange="drawShop()"></select>
-    <input type="password" id="shopKidPinIn" placeholder="סיסמת הילד..." style="width:150px;text-align:center" onkeypress="if(event.key==='Enter') drawShop()">
+    <select id="shopKidSelect" style="flex:1;min-width:160px" onchange="drawShop()"></select>
+    <input type="password" id="shopKidPinIn" placeholder="סיסמת הילד לקנייה..." style="width:170px;text-align:center" onkeypress="if(event.key==='Enter') drawShop()">
     <span id="shopKidBalance" style="font-weight:800;font-size:13px;color:#16a34a"></span>
   </div>
 
@@ -311,9 +315,18 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
     </div>
     <div>
       <div class="row" style="justify-content:flex-start;margin-top:0">
-        <input type="text" id="nameIn" placeholder="שם של ילד/ה..." style="flex:1" oninput="updatePreview()" onkeypress="if(event.key==='Enter') saveKidFromBox()">
-        <input type="text" id="kidPinIn" placeholder="סיסמה לחנות..." style="width:155px;text-align:center" onkeypress="if(event.key==='Enter') saveKidFromBox()">
+        <input type="text" id="nameIn" placeholder="שם של ילד/ה..." style="flex:1;min-width:160px" oninput="updatePreview()" onkeypress="if(event.key==='Enter') saveKidFromBox()">
       </div>
+      <div class="pin-box">
+        <div class="pick-label" style="margin-top:0">🔐 סיסמה אישית לילד (לקנייה בחנות)</div>
+        <div class="row" style="justify-content:flex-start;margin-top:4px">
+          <input type="password" id="kidPinIn" placeholder="למשל 1234 או שם סודי..." style="flex:1;min-width:150px" onkeypress="if(event.key==='Enter') saveKidFromBox()">
+          <button type="button" class="btn-sm" onclick="toggleKidPinVisibility()">👁️ הצג</button>
+          <button type="button" class="btn-sm" onclick="randomKidPin()">🎲 אקראי</button>
+        </div>
+        <div id="kidPinHint" style="font-size:12px;color:var(--muted);margin-top:5px">במצב צפייה, ילד עם סיסמה יצטרך להקליד אותה כדי לקנות בחנות.</div>
+      </div>
+
       <div class="pick-label">צבע גוף</div>
       <div class="chip-row" id="colorChips"></div>
       <div class="pick-label">צורת מפלצת</div>
@@ -536,13 +549,9 @@ function renderMonsterSVG(avatar, uid) {
   else bodyPath = 'M23,86 C21,44 30,25 50,25 C70,25 79,44 77,86 Z';
 
   var furSvg = '';
-  if (fur === 'fluffy') {
-    furSvg = '<g fill="url(#' + gradId + ')" stroke="#0f172a" stroke-width="2.4"><circle cx="24" cy="48" r="6"/><circle cx="20" cy="61" r="6.5"/><circle cx="22" cy="75" r="6"/><circle cx="76" cy="48" r="6"/><circle cx="80" cy="61" r="6.5"/><circle cx="78" cy="75" r="6"/><circle cx="38" cy="25" r="5.5"/><circle cx="50" cy="22" r="6"/><circle cx="62" cy="25" r="5.5"/></g>';
-  } else if (fur === 'spiky') {
-    furSvg = '<g fill="' + lightCol + '" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"><polygon points="22,42 12,38 24,52"/><polygon points="20,64 9,66 23,74"/><polygon points="78,42 88,38 76,52"/><polygon points="80,64 91,66 77,74"/><polygon points="36,26 32,14 45,23"/><polygon points="64,26 68,14 55,23"/></g>';
-  } else if (fur === 'tufts') {
-    furSvg = '<path d="M23,55 Q12,48 16,60 Q10,66 22,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/><path d="M77,55 Q88,48 84,60 Q90,66 78,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/>';
-  }
+  if (fur === 'fluffy') furSvg = '<g fill="url(#' + gradId + ')" stroke="#0f172a" stroke-width="2.4"><circle cx="24" cy="48" r="6"/><circle cx="20" cy="61" r="6.5"/><circle cx="22" cy="75" r="6"/><circle cx="76" cy="48" r="6"/><circle cx="80" cy="61" r="6.5"/><circle cx="78" cy="75" r="6"/><circle cx="38" cy="25" r="5.5"/><circle cx="50" cy="22" r="6"/><circle cx="62" cy="25" r="5.5"/></g>';
+  else if (fur === 'spiky') furSvg = '<g fill="' + lightCol + '" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"><polygon points="22,42 12,38 24,52"/><polygon points="20,64 9,66 23,74"/><polygon points="78,42 88,38 76,52"/><polygon points="80,64 91,66 77,74"/><polygon points="36,26 32,14 45,23"/><polygon points="64,26 68,14 55,23"/></g>';
+  else if (fur === 'tufts') furSvg = '<path d="M23,55 Q12,48 16,60 Q10,66 22,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/><path d="M77,55 Q88,48 84,60 Q90,66 78,68" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.2"/>';
 
   var limbsSvg = '';
   if (limbs === 'classic' || limbs === 'full') limbsSvg += '<rect x="34" y="81" width="10" height="12" rx="5" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.5"/><rect x="56" y="81" width="10" height="12" rx="5" fill="' + darkCol + '" stroke="#0f172a" stroke-width="2.5"/>';
@@ -655,7 +664,7 @@ function loadFromCloud(isBackground) {
         var nextKids = rec.kids;
         var nextHist = Array.isArray(rec.history) ? rec.history : [];
         var nextTasks = Array.isArray(rec.tasks) ? normalizeTasks(rec.tasks) : tasks;
-        var nextShop = Array.isArray(rec.shopItems) && rec.shopItems.length ? rec.shopItems : DEFAULT_SHOP.slice();
+        var nextShop = Array.isArray(rec.shopItems) ? rec.shopItems : DEFAULT_SHOP.slice();
         var nextDisc = typeof rec.shopDiscountPct === 'number' ? rec.shopDiscountPct : 0;
         var nextArt = HOME_ARTS.indexOf(rec.homeArt) >= 0 ? rec.homeArt : '🏠';
         if (JSON.stringify(nextKids) !== JSON.stringify(kids) ||
@@ -697,6 +706,17 @@ function closePanels() {
   ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
 }
 
+/* Kid PIN helpers */
+function toggleKidPinVisibility() {
+  var inp = document.getElementById('kidPinIn');
+  inp.type = (inp.type === 'password') ? 'text' : 'password';
+}
+function randomKidPin() {
+  var inp = document.getElementById('kidPinIn');
+  inp.type = 'text';
+  inp.value = String(Math.floor(1000 + Math.random() * 9000));
+}
+
 /* Shop */
 function getDiscountedPrice(cost) {
   var pct = Math.max(0, Math.min(100, parseInt(shopDiscountPct, 10) || 0));
@@ -734,19 +754,23 @@ function setDiscountManual(val) {
   saveAll();
 }
 
-function openShopBox() {
+function openShopBox(keepMsg) {
+  var prevKidIdx = document.getElementById('shopKidSelect').value;
+  var prevPin = document.getElementById('shopKidPinIn').value;
   closePanels();
   var sel = document.getElementById('shopKidSelect');
   sel.innerHTML = '';
   kids.forEach(function(k, idx){
     var o = document.createElement('option');
     o.value = idx;
-    o.textContent = k.name + ' (' + k.pts + ' נק׳)';
+    var lockTxt = isAdmin ? (k.pin ? ' 🔒' : ' 🔓') : '';
+    o.textContent = k.name + ' (' + k.pts + ' נק׳)' + lockTxt;
     sel.appendChild(o);
   });
-  document.getElementById('shopKidPinIn').value = '';
+  if (prevKidIdx !== '' && kids[prevKidIdx]) sel.value = prevKidIdx;
+  document.getElementById('shopKidPinIn').value = keepMsg ? prevPin : '';
   document.getElementById('shopDiscountIn').value = shopDiscountPct;
-  document.getElementById('shopMsg').textContent = '';
+  if (!keepMsg) document.getElementById('shopMsg').textContent = '';
   document.querySelectorAll('#shopBox .admin-only').forEach(function(el){ el.style.display = isAdmin ? '' : 'none'; });
   renderDiscountPresets();
   drawShop();
@@ -769,6 +793,8 @@ function addShopItemNow() {
 function delShopItem(idx) {
   if (!isAdmin) return;
   shopItems.splice(idx, 1);
+  var msg = document.getElementById('shopMsg');
+  msg.className = 'msg ok'; msg.textContent = 'הפריט הוסר מהחנות';
   drawShop(); saveAll();
 }
 
@@ -782,7 +808,7 @@ function buyShopItem(itemIdx) {
 
   var pinInput = (document.getElementById('shopKidPinIn').value || '').trim();
   if (!isAdmin) {
-    if (!k.pin) { msg.className = 'msg err'; msg.textContent = 'לילד זה לא הוגדרה סיסמה — בקש מההורים'; return; }
+    if (!k.pin) { msg.className = 'msg err'; msg.textContent = 'לילד זה לא הוגדרה סיסמה — בקש מההורים להגדיר בעריכת הילד'; return; }
     if (pinInput !== String(k.pin).trim()) { msg.className = 'msg err'; msg.textContent = 'סיסמת הילד שגויה'; return; }
   }
 
@@ -795,9 +821,7 @@ function buyShopItem(itemIdx) {
   msg.textContent = k.name + ' קנה ' + item.name + '!';
   launchConfetti();
   drawAll();
-  openShopBox();
-  sel.value = kidIdx;
-  drawShop();
+  openShopBox(true);
   saveAll();
 }
 
@@ -806,7 +830,9 @@ function drawShop() {
   var sel = document.getElementById('shopKidSelect');
   var kidIdx = parseInt(sel.value, 10);
   var k = kids[kidIdx];
-  document.getElementById('shopKidBalance').textContent = k ? ('יתרה: ' + k.pts + ' נק׳') : '';
+  var pinInfo = '';
+  if (k && isAdmin) pinInfo = k.pin ? ' | סיסמה מוגדרת' : ' | ללא סיסמה';
+  document.getElementById('shopKidBalance').textContent = k ? ('יתרה: ' + k.pts + ' נק׳' + pinInfo) : '';
   list.innerHTML = '';
 
   if (!shopItems.length) { list.innerHTML = '<div class="hist-empty">אין פריטים בחנות.</div>'; return; }
@@ -814,18 +840,43 @@ function drawShop() {
     var finalCost = getDiscountedPrice(item.cost);
     var card = document.createElement('div');
     card.className = 'shop-item';
+
     if (isAdmin) {
-      var del = document.createElement('button'); del.type = 'button'; del.className = 'shop-del-btn'; del.textContent = '✕';
-      del.onclick = function(){ delShopItem(idx); };
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'shop-del-btn';
+      del.title = 'הסר פריט';
+      del.textContent = '✕';
+      del.onclick = function(e){ e.stopPropagation(); delShopItem(idx); };
       card.appendChild(del);
     }
-    var priceHtml = shopDiscountPct > 0
-      ? '<span class="shop-price-old">' + item.cost + '</span> <span class="shop-price-now">' + finalCost + ' נק׳ (-' + shopDiscountPct + '%)</span>'
-      : '<span class="shop-price-now">' + finalCost + ' נק׳</span>';
-    card.innerHTML += '<div style="font-size:40px">' + item.e + '</div><div style="font-weight:800;font-size:14px">' + item.name + '</div><div>' + priceHtml + '</div>';
-    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'shop-buy-btn'; btn.textContent = 'קנה';
+
+    var icoEl = document.createElement('div');
+    icoEl.style.fontSize = '40px';
+    icoEl.textContent = item.e;
+
+    var nameEl = document.createElement('div');
+    nameEl.style.fontWeight = '800';
+    nameEl.style.fontSize = '14px';
+    nameEl.textContent = item.name;
+
+    var priceEl = document.createElement('div');
+    if (shopDiscountPct > 0) {
+      priceEl.innerHTML = '<span class="shop-price-old">' + item.cost + '</span> <span class="shop-price-now">' + finalCost + ' נק׳ (-' + shopDiscountPct + '%)</span>';
+    } else {
+      priceEl.innerHTML = '<span class="shop-price-now">' + finalCost + ' נק׳</span>';
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'shop-buy-btn';
+    btn.textContent = 'קנה';
     btn.disabled = !k || k.pts < finalCost;
     btn.onclick = function(){ buyShopItem(idx); };
+
+    card.appendChild(icoEl);
+    card.appendChild(nameEl);
+    card.appendChild(priceEl);
     card.appendChild(btn);
     list.appendChild(card);
   });
@@ -852,6 +903,7 @@ function openAddBox(editIdx) {
   editingKidIdx = (typeof editIdx === 'number') ? editIdx : null;
   var inp = document.getElementById('nameIn');
   var pinInp = document.getElementById('kidPinIn');
+  pinInp.type = 'password';
   if (editingKidIdx !== null && kids[editingKidIdx]) {
     var k = kids[editingKidIdx];
     document.getElementById('addBoxTitle').textContent = '🎨 עריכת מפלצת עבור ' + k.name;
