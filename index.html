@@ -71,6 +71,32 @@ body.is-admin .card.admin-only-card{display:flex}
 .hist-delta.neu{background:#e2e8f0;color:#334155}
 .hist-empty{text-align:center;padding:24px;color:#64748b;font-size:14px}
 
+/* מצב לילה */
+body.dark-mode{background:#0f172a;color:#e2e8f0}
+body.dark-mode header,
+body.dark-mode .panel,
+body.dark-mode .card,
+body.dark-mode .beh-btn{background:#1e293b;color:#e2e8f0;border-color:#334155}
+body.dark-mode .card.readonly:hover{border-color:#334155}
+body.dark-mode .card-plus{background:#172033;border-color:#3b82f6;color:#93c5fd}
+body.dark-mode .card-plus:hover{background:#1e3a5f}
+body.dark-mode input,
+body.dark-mode select{background:#0f172a;color:#f8fafc;border-color:#475569}
+body.dark-mode .btn-sm,
+body.dark-mode .icon-btn,
+body.dark-mode .del,
+body.dark-mode .opt{background:#334155;color:#f1f5f9;border-color:#475569}
+body.dark-mode .btn-sm:hover{background:#475569}
+body.dark-mode .opt.sel{background:#1d4ed8;border-color:#60a5fa}
+body.dark-mode .sync-txt,
+body.dark-mode .hist-meta,
+body.dark-mode .hist-empty{color:#94a3b8}
+body.dark-mode .role-badge.viewer{background:#334155;color:#e2e8f0}
+body.dark-mode .hist-list{background:#0f172a;border-color:#334155}
+body.dark-mode .hist-item{border-color:#1e293b}
+body.dark-mode .hist-main{color:#f1f5f9}
+body.dark-mode .custom-box{border-color:#334155}
+
 @media (max-width: 600px){
   header{padding:12px 14px;gap:8px}
   h1{font-size:18px;width:100%}
@@ -98,6 +124,7 @@ body.is-admin .card.admin-only-card{display:flex}
   <div class="head-actions">
     <span id="syncStatus" class="sync-txt">ממתין לענן</span>
     <span id="roleBadge" class="role-badge viewer">צפייה בלבד</span>
+    <button type="button" id="themeBtn" class="btn-sm" onclick="toggleTheme()">🌙 מצב לילה</button>
     <button type="button" class="btn-sm" onclick="openHistoryBox()">📜 היסטוריה</button>
     <button type="button" id="authBtn" class="btn-sm" onclick="openAuthBox()">כניסת מנהל</button>
     <button type="button" id="logoutBtn" class="btn-sm admin-only" onclick="logoutAdmin()">יציאה למצב צפייה</button>
@@ -186,6 +213,7 @@ var CLOUD_CONFIG = {
 };
 
 var WRITE_KEY_STORAGE = 'hb_admin_write_key_v1';
+var THEME_STORAGE = 'hb_theme_mode_v1';
 var MAX_HISTORY_ITEMS = 100;
 
 var kids = [];
@@ -232,6 +260,34 @@ function setWriteKey(val) {
       localStorage.removeItem(WRITE_KEY_STORAGE);
     }
   } catch (e) {}
+}
+
+function applyTheme(mode) {
+  var isDark = (mode === 'dark');
+  document.body.classList.toggle('dark-mode', isDark);
+  var btn = document.getElementById('themeBtn');
+  if (btn) {
+    btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה';
+  }
+}
+
+function toggleTheme() {
+  var nextMode = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+  try {
+    localStorage.setItem(THEME_STORAGE, nextMode);
+  } catch (e) {}
+  applyTheme(nextMode);
+}
+
+function initTheme() {
+  var saved = '';
+  try {
+    saved = localStorage.getItem(THEME_STORAGE) || '';
+  } catch (e) {}
+  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    saved = 'dark';
+  }
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
 }
 
 function setSyncStatus(text) {
@@ -525,7 +581,7 @@ function saveWriteKeyFromBox() {
 }
 
 function updateRoleUI() {
-  document.body.className = isAdmin ? 'is-admin' : '';
+  document.body.classList.toggle('is-admin', isAdmin);
   var badge = document.getElementById('roleBadge');
   var authBtn = document.getElementById('authBtn');
   var sumCard = document.getElementById('sumCard');
@@ -712,6 +768,7 @@ function drawAll() {
   }
 }
 
+initTheme();
 updateRoleUI();
 drawAll();
 loadFromCloud(false);
