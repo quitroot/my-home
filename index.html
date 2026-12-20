@@ -33,9 +33,11 @@ input:focus,select:focus{border-color:var(--brand)}
 .btn{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;padding:10px 18px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(37,99,235,.25);transition:transform .12s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.32)}
 .btn:active{transform:scale(.97)}
-.btn-sm{background:var(--surface-2);color:var(--text);border:1.5px solid var(--border);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn-sm{background:var(--surface-2);color:var(--text);border:1.5px solid var(--border);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
 .btn-sm:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
 .btn-reset{background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.alert-badge{background:#ef4444;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:900;line-height:1.4}
+.alert-badge.zero{background:#94a3b8}
 
 /* Grid & Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:20px;padding:24px;max-width:1080px;margin:0 auto}
@@ -108,25 +110,37 @@ input:focus,select:focus{border-color:var(--brand)}
 /* Brawl Pass UI */
 .pass-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .pass-kid-info{display:flex;align-items:center;gap:12px}
-.pass-xp-pill{background:rgba(15,23,42,.55);border:2px solid #facc15;border-radius:14px;padding:7px 14px;font-weight:900;font-size:14px;color:#fef08a;direction:ltr}
+.pass-xp-box{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.pass-xp-pill{background:rgba(15,23,42,.55);border:2px solid #facc15;border-radius:14px;padding:6px 14px;font-weight:900;font-size:14px;color:#fef08a;direction:ltr}
+.pass-total-bar{width:200px;height:10px;background:rgba(15,23,42,.55);border-radius:999px;overflow:hidden;display:flex;justify-content:flex-end;border:1px solid rgba(255,255,255,.18)}
+.pass-total-fill{height:100%;background:linear-gradient(270deg,#facc15,#22c55e);border-radius:999px;transition:width .35s ease}
+.pass-pct-txt{font-size:11px;font-weight:800;color:#fde68a}
 .pass-back-btn{background:#facc15;color:#1e1b4b;border:none;border-radius:12px;padding:9px 15px;font-weight:900;font-size:14px;cursor:pointer}
 .pass-back-btn:hover{background:#fde047}
 .pass-scroll{overflow-x:auto;padding:12px 6px 18px;direction:rtl}
-.pass-track{display:inline-flex;align-items:stretch;gap:0;min-width:100%;position:relative}
-.pass-node{display:flex;flex-direction:column;align-items:center;width:152px;flex-shrink:0;position:relative}
-.pass-card{width:136px;min-height:132px;border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;border:2px solid rgba(255,255,255,.22);background:rgba(30,27,75,.72);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.pass-track{display:inline-flex;align-items:stretch;gap:0;min-width:max-content;justify-content:flex-start;position:relative}
+.pass-node{display:flex;flex-direction:column;align-items:center;width:162px;flex-shrink:0;position:relative}
+.pass-card{width:142px;min-height:132px;border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;border:2px solid rgba(255,255,255,.22);background:rgba(30,27,75,.72);box-shadow:0 10px 22px rgba(0,0,0,.28)}
 .pass-card.unlocked{background:linear-gradient(180deg,#5b21b6,#312e81);border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.35),0 12px 24px rgba(0,0,0,.35)}
 .pass-card.next-tier{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.45)}
 .pass-check{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:7px;background:#22c55e;color:#052e16;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
 .pass-lock{position:absolute;top:7px;right:7px;font-size:13px;opacity:.85}
 .pass-ico{font-size:40px;line-height:1.1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .pass-title{font-weight:900;font-size:13px;text-align:center;line-height:1.25}
-.pass-sub{font-size:11px;opacity:.85;font-weight:700}
+.pass-sub{font-size:11px;opacity:.9;font-weight:700}
 .pass-bar-wrap{width:100%;height:34px;display:flex;align-items:center;position:relative}
-.pass-bar-line{position:absolute;left:0;right:0;height:8px;background:rgba(15,23,42,.55);border-radius:999px;overflow:hidden}
-.pass-bar-fill{height:100%;background:linear-gradient(90deg,#facc15,#f97316);border-radius:999px;transition:width .35s ease}
+.pass-bar-line{position:absolute;left:0;right:0;height:8px;background:rgba(15,23,42,.55);border-radius:999px;overflow:hidden;display:flex;justify-content:flex-end}
+.pass-bar-fill{height:100%;background:linear-gradient(270deg,#facc15,#f97316);border-radius:999px;transition:width .35s ease}
 .pass-tier-badge{position:relative;z-index:2;margin:0 auto;min-width:44px;height:28px;padding:0 10px;border-radius:999px;background:#0f172a;border:2px solid #facc15;color:#fde047;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
 .pass-tier-badge.unlocked{background:#16a34a;border-color:#bbf7d0;color:#fff}
+
+/* Alerts */
+.alert-item{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-bottom:1px solid var(--border);gap:10px}
+.alert-item:last-child{border-bottom:none}
+.alert-item.unread{background:rgba(250,204,21,.12)}
+.alert-pill-new{background:#ef4444;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;margin-right:6px}
+.alert-seen-btn{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.alert-seen-btn:hover{border-color:#22c55e;background:#f0fdf4;color:#15803d}
 
 /* Avatar Customizer */
 .customizer-grid{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:14px 0;text-align:right}
@@ -240,8 +254,9 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
   .card{min-height:165px;padding:14px 8px 12px;border-radius:18px}
   .monster-wrap,.monster-svg{width:78px;height:78px}
   .emoji-picker{grid-template-columns:repeat(6,1fr)}
-  .pass-node{width:136px}
-  .pass-card{width:124px;min-height:122px}
+  .pass-node{width:142px}
+  .pass-card{width:128px;min-height:122px}
+  .pass-total-bar{width:140px}
 }
 </style>
 </head>
@@ -255,6 +270,7 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
     <span id="syncStatus" class="sync-txt">ממתין לענן</span>
     <span id="roleBadge" class="role-badge viewer">צפייה בלבד</span>
     <button type="button" id="themeBtn" class="btn-sm" onclick="toggleTheme()">🌙 מצב לילה</button>
+    <button type="button" class="btn-sm" onclick="openAlertsBox()">🔔 התראות <span id="alertBadge" class="alert-badge zero">0</span></button>
     <button type="button" class="btn-sm" onclick="openHistoryBox()">📜 היסטוריה</button>
     <button type="button" class="btn-sm admin-only" onclick="openRewardsBox()">🎁 צ'ופרים</button>
     <button type="button" class="btn-sm admin-only" onclick="openTasksBox()">🛠️ עריכת משימות</button>
@@ -277,13 +293,34 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
       </div>
     </div>
     <div class="row" style="margin-top:0">
-      <span class="pass-xp-pill" id="passXpPill">0 / 200</span>
+      <div class="pass-xp-box">
+        <span class="pass-xp-pill" id="passXpPill">0 / 200</span>
+        <div class="pass-total-bar"><div class="pass-total-fill" id="passTotalFill" style="width:0%"></div></div>
+        <span class="pass-pct-txt" id="passPctTxt"></span>
+      </div>
       <button type="button" class="pass-back-btn" onclick="closePanels()">🏠 חזרה לתפריט הראשי</button>
     </div>
   </div>
   <div class="pass-scroll">
     <div class="pass-track" id="passTrack"></div>
   </div>
+</div>
+
+<!-- Alerts Journal Panel -->
+<div class="panel wide amber" id="alertsBox">
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <h3 style="margin:0 0 6px">🔔 יומן התראות צ'ופרים</h3>
+  <div class="hist-controls">
+    <div class="row" style="margin-top:0;justify-content:flex-start">
+      <select id="alertFilter" onchange="drawAlerts()" style="font-size:14px;padding:7px 10px">
+        <option value="__ALL__">כל ההתראות</option>
+        <option value="__UNREAD__">רק חדשות</option>
+      </select>
+      <button type="button" class="btn-sm" onclick="markAllAlertsSeen()">הורד סימון מכולן</button>
+    </div>
+    <button type="button" class="btn-reset admin-only" onclick="clearAlerts()">נקה יומן</button>
+  </div>
+  <div id="alertsList" class="hist-list"></div>
 </div>
 
 <div class="panel slate" id="authBox">
@@ -478,7 +515,9 @@ var CLOUD_CONFIG = {
 var WRITE_KEY_STORAGE = 'hb_admin_write_key_v1';
 var THEME_STORAGE = 'hb_theme_mode_v1';
 var CACHE_STORAGE = 'hb_cloud_cache_v1';
+var SEEN_ALERTS_STORAGE = 'hb_seen_alerts_v1';
 var MAX_HISTORY_ITEMS = 100;
+var MAX_ALERTS_ITEMS = 80;
 
 var DEFAULT_BEHS = [
   { e: '🗑️', t: 'לזרוק זבל', p: 1 },
@@ -573,6 +612,8 @@ var kids = [];
 var tasks = DEFAULT_BEHS.slice();
 var shopItems = DEFAULT_SHOP.slice();
 var rewards = DEFAULT_REWARDS.slice();
+var alerts = [];
+var localSeenAlerts = {};
 var shopDiscountPct = 0;
 var homeArt = '🏠';
 var historyLog = [];
@@ -716,13 +757,15 @@ function getBinUrl() { return 'https://api.jsonbin.io/v3/b/' + encodeURIComponen
 
 function saveCache(rec) { try { localStorage.setItem(CACHE_STORAGE, JSON.stringify(rec)); } catch (e) {} }
 function loadCache() { try { var raw = localStorage.getItem(CACHE_STORAGE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+function loadLocalSeenAlerts() { try { var raw = localStorage.getItem(SEEN_ALERTS_STORAGE); localSeenAlerts = raw ? JSON.parse(raw) : {}; } catch (e) { localSeenAlerts = {}; } }
+function saveLocalSeenAlerts() { try { localStorage.setItem(SEEN_ALERTS_STORAGE, JSON.stringify(localSeenAlerts)); } catch (e) {} }
 
 function applyTheme(mode) { var isDark = mode === 'dark'; document.body.classList.toggle('dark-mode', isDark); var btn = document.getElementById('themeBtn'); if (btn) btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה'; }
 function toggleTheme() { var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark'; try { localStorage.setItem(THEME_STORAGE, next); } catch (e) {} applyTheme(next); }
 function initTheme() { var saved = ''; try { saved = localStorage.getItem(THEME_STORAGE) || ''; } catch (e) {} if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark'; applyTheme(saved === 'dark' ? 'dark' : 'light'); }
 
 function isEditingPanelOpen() {
-  var ids = ['authBox','keyBox','addBox','ptsBox','passBox','historyBox','tasksBox','rewardsBox','shopBox'];
+  var ids = ['authBox','keyBox','addBox','ptsBox','passBox','alertsBox','historyBox','tasksBox','rewardsBox','shopBox'];
   for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.style.display === 'block') return true; }
   return false;
 }
@@ -739,6 +782,11 @@ function normalizeRewards(raw) {
     .sort(function(a, b){ return a.pts - b.pts; });
 }
 
+function normalizeAlerts(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(function(a){ return a && a.id; }).slice(0, MAX_ALERTS_ITEMS);
+}
+
 function applyRecord(rec) {
   if (!rec || !Array.isArray(rec.kids)) return false;
   var nextKids = rec.kids;
@@ -746,6 +794,7 @@ function applyRecord(rec) {
   var nextTasks = Array.isArray(rec.tasks) ? normalizeTasks(rec.tasks) : tasks;
   var nextShop = Array.isArray(rec.shopItems) ? rec.shopItems : DEFAULT_SHOP.slice();
   var nextRewards = Array.isArray(rec.rewards) ? normalizeRewards(rec.rewards) : rewards;
+  var nextAlerts = Array.isArray(rec.alerts) ? normalizeAlerts(rec.alerts) : alerts;
   var nextDisc = typeof rec.shopDiscountPct === 'number' ? rec.shopDiscountPct : 0;
   var nextArt = HOME_ARTS.indexOf(rec.homeArt) >= 0 ? rec.homeArt : '🏠';
   if (JSON.stringify(nextKids) !== JSON.stringify(kids) ||
@@ -753,8 +802,11 @@ function applyRecord(rec) {
       JSON.stringify(nextTasks) !== JSON.stringify(tasks) ||
       JSON.stringify(nextShop) !== JSON.stringify(shopItems) ||
       JSON.stringify(nextRewards) !== JSON.stringify(rewards) ||
+      JSON.stringify(nextAlerts) !== JSON.stringify(alerts) ||
       nextDisc !== shopDiscountPct || nextArt !== homeArt) {
-    kids = nextKids; historyLog = nextHist; tasks = nextTasks; shopItems = nextShop; rewards = nextRewards; shopDiscountPct = nextDisc; homeArt = nextArt; drawAll();
+    kids = nextKids; historyLog = nextHist; tasks = nextTasks; shopItems = nextShop; rewards = nextRewards; alerts = nextAlerts; shopDiscountPct = nextDisc; homeArt = nextArt; drawAll();
+  } else {
+    updateAlertBadge();
   }
   return true;
 }
@@ -777,7 +829,7 @@ function loadFromCloud(isBackground) {
         saveCache(rec);
         applyRecord(rec);
         setSyncStatus('מסונכרן עם הענן');
-      } else { kids = []; historyLog = []; tasks = DEFAULT_BEHS.slice(); shopItems = DEFAULT_SHOP.slice(); rewards = DEFAULT_REWARDS.slice(); drawAll(); setSyncStatus('אין נתונים בענן'); }
+      } else { kids = []; historyLog = []; tasks = DEFAULT_BEHS.slice(); shopItems = DEFAULT_SHOP.slice(); rewards = DEFAULT_REWARDS.slice(); alerts = []; drawAll(); setSyncStatus('אין נתונים בענן'); }
     })
     .catch(function(){
       var hasCache = !!loadCache();
@@ -786,7 +838,7 @@ function loadFromCloud(isBackground) {
 }
 
 function saveAll() {
-  var payload = { kids: kids, history: historyLog, tasks: tasks, shopItems: shopItems, rewards: rewards, shopDiscountPct: shopDiscountPct, homeArt: homeArt };
+  var payload = { kids: kids, history: historyLog, tasks: tasks, shopItems: shopItems, rewards: rewards, alerts: alerts, shopDiscountPct: shopDiscountPct, homeArt: homeArt };
   saveCache(payload);
   if (!isBinConfigured()) { setSyncStatus('חסר חיבור לענן'); return; }
   var wk = getWriteKey();
@@ -809,8 +861,113 @@ function addHistoryEntry(who, delta, reason) {
   if (historyLog.length > MAX_HISTORY_ITEMS) historyLog = historyLog.slice(0, MAX_HISTORY_ITEMS);
 }
 
+/* Alerts Journal */
+function isAlertUnread(a) {
+  if (!a) return false;
+  if (isAdmin) return !a.seenAdmin;
+  return !a.seenAdmin && !localSeenAlerts[a.id];
+}
+
+function updateAlertBadge() {
+  var unread = alerts.filter(isAlertUnread).length;
+  var el = document.getElementById('alertBadge');
+  if (!el) return;
+  el.textContent = unread;
+  el.className = unread === 0 ? 'alert-badge zero' : 'alert-badge';
+}
+
+function pushRewardAlert(kidName, reward) {
+  var now = new Date();
+  var ts = now.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'}) + ' ' + now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  alerts.unshift({
+    id: 'al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    kidName: kidName,
+    rewardId: reward.id,
+    rewardIcon: reward.e,
+    rewardTitle: reward.title,
+    pts: reward.pts,
+    ts: ts,
+    seenAdmin: false
+  });
+  if (alerts.length > MAX_ALERTS_ITEMS) alerts = alerts.slice(0, MAX_ALERTS_ITEMS);
+}
+
+function openAlertsBox() {
+  closePanels();
+  drawAlerts();
+  document.getElementById('alertsBox').style.display = 'block';
+}
+
+function drawAlerts() {
+  var list = document.getElementById('alertsList');
+  var filter = document.getElementById('alertFilter').value;
+  list.innerHTML = '';
+  var rows = alerts.filter(function(a){
+    if (filter === '__UNREAD__') return isAlertUnread(a);
+    return true;
+  });
+  if (!rows.length) {
+    list.innerHTML = '<div class="hist-empty">אין התראות להצגה.</div>';
+    updateAlertBadge();
+    return;
+  }
+  rows.forEach(function(a){
+    var unread = isAlertUnread(a);
+    var item = document.createElement('div');
+    item.className = 'alert-item' + (unread ? ' unread' : '');
+
+    var info = document.createElement('div');
+    info.className = 'hist-info';
+    info.innerHTML =
+      '<div class="hist-main">' + a.rewardIcon + ' ' + a.kidName + ' הגיע לצ׳ופר: ' + a.rewardTitle + ' (' + a.pts + ' נק׳)' + (unread ? '<span class="alert-pill-new">חדש</span>' : '') + '</div>' +
+      '<div class="hist-meta">' + a.ts + '</div>';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'alert-seen-btn';
+    btn.textContent = unread ? 'הורד סימון חדש' : 'נקרא ✓';
+    btn.onclick = function(){ markAlertSeen(a.id); };
+
+    item.appendChild(info);
+    item.appendChild(btn);
+    list.appendChild(item);
+  });
+  updateAlertBadge();
+}
+
+function markAlertSeen(id) {
+  if (isAdmin) {
+    alerts.forEach(function(a){ if (a.id === id) a.seenAdmin = true; });
+    saveAll();
+  } else {
+    localSeenAlerts[id] = true;
+    saveLocalSeenAlerts();
+  }
+  drawAlerts();
+}
+
+function markAllAlertsSeen() {
+  if (isAdmin) {
+    alerts.forEach(function(a){ a.seenAdmin = true; });
+    saveAll();
+  } else {
+    alerts.forEach(function(a){ localSeenAlerts[a.id] = true; });
+    saveLocalSeenAlerts();
+  }
+  drawAlerts();
+}
+
+function clearAlerts() {
+  if (!isAdmin || !confirm('למחוק את כל יומן ההתראות?')) return;
+  alerts = [];
+  localSeenAlerts = {};
+  saveLocalSeenAlerts();
+  drawAlerts();
+  saveAll();
+}
+
 function closePanels() {
-  ['authBox','keyBox','addBox','ptsBox','passBox','historyBox','tasksBox','rewardsBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
+  ['authBox','keyBox','addBox','ptsBox','passBox','alertsBox','historyBox','tasksBox','rewardsBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
 }
 
 /* Rewards & Brawl Pass */
@@ -834,7 +991,12 @@ function openKidPass(idx) {
 
   var state = getRewardState(k.pts);
   var maxGoal = sorted.length ? sorted[sorted.length - 1].pts : 200;
+  var totalPct = Math.max(0, Math.min(100, Math.round((k.pts / Math.max(1, maxGoal)) * 100)));
   document.getElementById('passXpPill').textContent = 'XP ' + k.pts + ' / ' + maxGoal;
+  document.getElementById('passTotalFill').style.width = totalPct + '%';
+  document.getElementById('passPctTxt').textContent = state.next
+    ? (Math.round((k.pts / Math.max(1, state.next.pts)) * 100) + '% ליעד הבא: ' + state.next.title + ' (' + state.next.pts + ')')
+    : 'כל הצ׳ופרים נפתחו! 🏆';
 
   var track = document.getElementById('passTrack');
   track.innerHTML = '';
@@ -845,7 +1007,7 @@ function openKidPass(idx) {
   }
 
   var prevPts = 0;
-  sorted.forEach(function(r, i){
+  sorted.forEach(function(r){
     var unlocked = k.pts >= r.pts;
     var isNext = !unlocked && (!state.next || state.next.id === r.id);
     var segSpan = Math.max(1, r.pts - prevPts);
@@ -1161,7 +1323,7 @@ function logoutAdmin() { isAdmin = false; closePanels(); updateRoleUI(); drawAll
 function openKeyBox() { if (!isAdmin) return; closePanels(); document.getElementById('keyBox').style.display = 'block'; var i = document.getElementById('editWriteKeyIn'); i.value = getWriteKey(); document.getElementById('keyMsg').textContent = ''; i.focus(); }
 function saveWriteKeyFromBox() { if (!isAdmin) return; var i = document.getElementById('editWriteKeyIn'), wk = i.value.trim(); if (!wk) return; setWriteKey(wk); document.getElementById('keyMsg').className = 'msg ok'; document.getElementById('keyMsg').textContent = 'עודכן במכשיר זה'; }
 
-function updateRoleUI() { document.body.classList.toggle('is-admin', isAdmin); var b = document.getElementById('roleBadge'), ab = document.getElementById('authBtn'), sc = document.getElementById('sumCard'); if (isAdmin) { b.className = 'role-badge admin'; b.textContent = 'מנהל (הורים)'; ab.style.display = 'none'; sc.className = 'card'; } else { b.className = 'role-badge viewer'; b.textContent = 'צפייה בלבד'; ab.style.display = 'inline-block'; sc.className = 'card readonly'; } }
+function updateRoleUI() { document.body.classList.toggle('is-admin', isAdmin); var b = document.getElementById('roleBadge'), ab = document.getElementById('authBtn'), sc = document.getElementById('sumCard'); if (isAdmin) { b.className = 'role-badge admin'; b.textContent = 'מנהל (הורים)'; ab.style.display = 'none'; sc.className = 'card'; } else { b.className = 'role-badge viewer'; b.textContent = 'צפייה בלבד'; ab.style.display = 'inline-block'; sc.className = 'card readonly'; } updateAlertBadge(); }
 
 function resetPts() { if (!isAdmin) return; kids.forEach(function(k){ k.pts = 0; }); addHistoryEntry('כל הילדים', 0, 'איפוס נקודות'); drawAll(); saveAll(); }
 function delKid(e, idx) { e.stopPropagation(); if (!isAdmin) return; var rm = kids[idx]; if (rm) delete newlyAddedKidNames[rm.name]; kids.splice(idx, 1); drawAll(); saveAll(); }
@@ -1213,29 +1375,31 @@ function applyPoints(delta, reason) {
   var affectedIndices = [];
   var unlockedNow = [];
 
-  if (targetMode === 'ALL') {
-    kids.forEach(function(k, i){
-      var prevUnlocked = getRewardState(k.pts).unlocked.map(function(r){ return r.id; });
-      k.pts = Math.max(0, k.pts + delta);
-      var nowUnlocked = getRewardState(k.pts).unlocked;
-      nowUnlocked.forEach(function(r){ if (prevUnlocked.indexOf(r.id) === -1) unlockedNow.push(k.name + ': ' + r.e + ' ' + r.title); });
-      affectedIndices.push(i);
-    });
-    addHistoryEntry('כל הילדים', delta, label);
-  } else if (typeof targetMode === 'number' && kids[targetMode]) {
-    var k = kids[targetMode];
+  function processKid(k, i) {
     var prevUnlocked = getRewardState(k.pts).unlocked.map(function(r){ return r.id; });
     k.pts = Math.max(0, k.pts + delta);
     var nowUnlocked = getRewardState(k.pts).unlocked;
-    nowUnlocked.forEach(function(r){ if (prevUnlocked.indexOf(r.id) === -1) unlockedNow.push(k.name + ': ' + r.e + ' ' + r.title); });
-    affectedIndices.push(targetMode);
-    addHistoryEntry(k.name, delta, label);
+    nowUnlocked.forEach(function(r){
+      if (prevUnlocked.indexOf(r.id) === -1) {
+        unlockedNow.push(k.name + ': ' + r.e + ' ' + r.title);
+        pushRewardAlert(k.name, r);
+      }
+    });
+    affectedIndices.push(i);
+  }
+
+  if (targetMode === 'ALL') {
+    kids.forEach(processKid);
+    addHistoryEntry('כל הילדים', delta, label);
+  } else if (typeof targetMode === 'number' && kids[targetMode]) {
+    processKid(kids[targetMode], targetMode);
+    addHistoryEntry(kids[targetMode].name, delta, label);
   }
 
   closePanels(); drawAll();
   affectedIndices.forEach(function(idx){ var card = document.querySelector('#kidsArea .card[data-idx="' + idx + '"]'); if (card) { spawnDeltaBubble(card, delta); var badge = card.querySelector('.pts'); if (badge) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); } } });
   if (delta > 0 || unlockedNow.length) launchConfetti();
-  if (unlockedNow.length) setSyncStatus('🎁 נפתח צ׳ופר: ' + unlockedNow.join(' | '));
+  if (unlockedNow.length) setSyncStatus('🔔 נפתח צ׳ופר: ' + unlockedNow.join(' | '));
   saveAll();
 }
 
@@ -1294,9 +1458,10 @@ function drawAll() {
     }
     area.appendChild(card);
   });
+  updateAlertBadge();
 }
 
-initTheme(); updateRoleUI(); drawAll(); loadFromCloud(false);
+loadLocalSeenAlerts(); initTheme(); updateRoleUI(); drawAll(); loadFromCloud(false);
 if (CLOUD_CONFIG.autoSyncMs > 0) setInterval(function(){ loadFromCloud(true); }, CLOUD_CONFIG.autoSyncMs);
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') loadFromCloud(true); });
 </script>
