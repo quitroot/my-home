@@ -42,8 +42,9 @@ input:focus,select:focus{border-color:var(--brand)}
 .card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 12px 16px;text-align:center;cursor:pointer;position:relative;min-height:195px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-6px) scale(1.02);border-color:#60a5fa;box-shadow:0 18px 32px -12px rgba(37,99,235,.22)}
 .card:active{transform:scale(.96)}
-.card.readonly{cursor:default}
-.card.readonly:hover{transform:none;border-color:var(--border);box-shadow:var(--shadow)}
+.card.readonly.viewer-pass{cursor:pointer}
+.card.readonly:not(.viewer-pass){cursor:default}
+.card.readonly:not(.viewer-pass):hover{transform:none;border-color:var(--border);box-shadow:var(--shadow)}
 .card-plus{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:3px dashed #60a5fa;color:#2563eb}
 .card-plus:hover{background:#dbeafe;border-color:#2563eb}
 .plus-txt{font-size:15px;font-weight:800;margin-top:6px}
@@ -93,13 +94,39 @@ input:focus,select:focus{border-color:var(--brand)}
 .panel{background:var(--surface);max-width:480px;margin:18px auto 0;padding:22px;border-radius:24px;border:2px solid #3b82f6;text-align:center;display:none;box-shadow:0 22px 45px -15px rgba(15,23,42,.22);animation:panelIn .24s cubic-bezier(.22,1,.36,1)}
 @keyframes panelIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
 .panel.wide{max-width:780px;text-align:right}
+.panel.pass-panel{max-width:980px;text-align:right;background:linear-gradient(155deg,#3b0764,#4c1d95 55%,#1e1b4b);color:#fff;border-color:#a855f7}
 .panel.green{border-color:#10b981}
 .panel.slate{border-color:#64748b}
 .panel.purple{border-color:#8b5cf6}
 .panel.amber{border-color:#f59e0b}
 .panel-close{float:left;border:none;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;font-weight:bold}
 .panel-close:hover{background:#e2e8f0}
+.pass-panel .panel-close{background:rgba(255,255,255,.16);color:#fff}
+.pass-panel .panel-close:hover{background:rgba(255,255,255,.28)}
 .row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+/* Brawl Pass UI */
+.pass-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pass-kid-info{display:flex;align-items:center;gap:12px}
+.pass-xp-pill{background:rgba(15,23,42,.55);border:2px solid #facc15;border-radius:14px;padding:7px 14px;font-weight:900;font-size:14px;color:#fef08a;direction:ltr}
+.pass-back-btn{background:#facc15;color:#1e1b4b;border:none;border-radius:12px;padding:9px 15px;font-weight:900;font-size:14px;cursor:pointer}
+.pass-back-btn:hover{background:#fde047}
+.pass-scroll{overflow-x:auto;padding:12px 6px 18px;direction:rtl}
+.pass-track{display:inline-flex;align-items:stretch;gap:0;min-width:100%;position:relative}
+.pass-node{display:flex;flex-direction:column;align-items:center;width:152px;flex-shrink:0;position:relative}
+.pass-card{width:136px;min-height:132px;border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;border:2px solid rgba(255,255,255,.22);background:rgba(30,27,75,.72);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.pass-card.unlocked{background:linear-gradient(180deg,#5b21b6,#312e81);border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.35),0 12px 24px rgba(0,0,0,.35)}
+.pass-card.next-tier{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.45)}
+.pass-check{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:7px;background:#22c55e;color:#052e16;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.pass-lock{position:absolute;top:7px;right:7px;font-size:13px;opacity:.85}
+.pass-ico{font-size:40px;line-height:1.1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.pass-title{font-weight:900;font-size:13px;text-align:center;line-height:1.25}
+.pass-sub{font-size:11px;opacity:.85;font-weight:700}
+.pass-bar-wrap{width:100%;height:34px;display:flex;align-items:center;position:relative}
+.pass-bar-line{position:absolute;left:0;right:0;height:8px;background:rgba(15,23,42,.55);border-radius:999px;overflow:hidden}
+.pass-bar-fill{height:100%;background:linear-gradient(90deg,#facc15,#f97316);border-radius:999px;transition:width .35s ease}
+.pass-tier-badge{position:relative;z-index:2;margin:0 auto;min-width:44px;height:28px;padding:0 10px;border-radius:999px;background:#0f172a;border:2px solid #facc15;color:#fde047;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.pass-tier-badge.unlocked{background:#16a34a;border-color:#bbf7d0;color:#fff}
 
 /* Avatar Customizer */
 .customizer-grid{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:14px 0;text-align:right}
@@ -213,6 +240,8 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
   .card{min-height:165px;padding:14px 8px 12px;border-radius:18px}
   .monster-wrap,.monster-svg{width:78px;height:78px}
   .emoji-picker{grid-template-columns:repeat(6,1fr)}
+  .pass-node{width:136px}
+  .pass-card{width:124px;min-height:122px}
 }
 </style>
 </head>
@@ -236,6 +265,27 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
   </div>
 </header>
 
+<!-- Brawl Pass Panel -->
+<div class="panel pass-panel" id="passBox">
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <div class="pass-top">
+    <div class="pass-kid-info">
+      <div id="passMonster" class="monster-wrap" style="width:66px;height:66px"></div>
+      <div>
+        <div style="font-size:12px;opacity:.8;font-weight:800">REWARDS PASS • רשימה משותפת (ללא הורדת נקודות)</div>
+        <h3 id="passTitle" style="margin:2px 0 0;font-size:20px"></h3>
+      </div>
+    </div>
+    <div class="row" style="margin-top:0">
+      <span class="pass-xp-pill" id="passXpPill">0 / 200</span>
+      <button type="button" class="pass-back-btn" onclick="closePanels()">🏠 חזרה לתפריט הראשי</button>
+    </div>
+  </div>
+  <div class="pass-scroll">
+    <div class="pass-track" id="passTrack"></div>
+  </div>
+</div>
+
 <div class="panel slate" id="authBox">
   <button type="button" class="panel-close" onclick="closePanels()">✕</button>
   <h3 style="margin:0 0 10px">כניסת מנהל (הורים)</h3>
@@ -258,8 +308,8 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
 
 <div class="panel wide amber" id="rewardsBox">
   <button type="button" class="panel-close" onclick="closePanels()">✕</button>
-  <h3 style="margin:0 0 6px">🎁 ניהול צ'ופרים (חד-פעמי לפי ניקוד נוכחי)</h3>
-  <div style="font-size:13px;color:var(--muted);margin-bottom:8px">כשילד מגיע ליעד נקודות נוכחי, הצ'ופר נפתח עבורו (חד-פעמי).</div>
+  <h3 style="margin:0 0 6px">🎁 ניהול צ'ופרים משותפים (Brawl Pass)</h3>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:8px">צ'ופר חד-פעמי לפי ניקוד נוכחי — לא מוריד נקודות.</div>
   <div class="task-form">
     <input type="text" id="rewardIconIn" value="🍽️" style="width:62px;text-align:center">
     <input type="text" id="rewardTitleIn" placeholder="שם הצ'ופר (למשל: מסעדה, יום כיף)..." style="flex:2">
@@ -383,6 +433,9 @@ body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400
       <div style="font-size:13px;color:var(--muted)">בחר משימה או הזן ניקוד מותאם אישית</div>
       <div id="homeArtPickerWrap" style="display:none;margin-top:8px">
         <div class="chip-row" id="homeArtChips"></div>
+      </div>
+      <div class="row" style="justify-content:flex-start;margin-top:8px">
+        <button type="button" class="btn-sm" id="dojoPassBtn" onclick="openPassFromPts()">🏆 פתח Brawl Pass</button>
       </div>
     </div>
   </div>
@@ -661,19 +714,15 @@ function setWriteKey(val) { try { var c = (val || '').trim(); if (c) localStorag
 function setSyncStatus(t) { var el = document.getElementById('syncStatus'); if (el) el.textContent = t; }
 function getBinUrl() { return 'https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_CONFIG.binId.trim()); }
 
-function saveCache(rec) {
-  try { localStorage.setItem(CACHE_STORAGE, JSON.stringify(rec)); } catch (e) {}
-}
-function loadCache() {
-  try { var raw = localStorage.getItem(CACHE_STORAGE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-}
+function saveCache(rec) { try { localStorage.setItem(CACHE_STORAGE, JSON.stringify(rec)); } catch (e) {} }
+function loadCache() { try { var raw = localStorage.getItem(CACHE_STORAGE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 
 function applyTheme(mode) { var isDark = mode === 'dark'; document.body.classList.toggle('dark-mode', isDark); var btn = document.getElementById('themeBtn'); if (btn) btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה'; }
 function toggleTheme() { var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark'; try { localStorage.setItem(THEME_STORAGE, next); } catch (e) {} applyTheme(next); }
 function initTheme() { var saved = ''; try { saved = localStorage.getItem(THEME_STORAGE) || ''; } catch (e) {} if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark'; applyTheme(saved === 'dark' ? 'dark' : 'light'); }
 
 function isEditingPanelOpen() {
-  var ids = ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','rewardsBox','shopBox'];
+  var ids = ['authBox','keyBox','addBox','ptsBox','passBox','historyBox','tasksBox','rewardsBox','shopBox'];
   for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.style.display === 'block') return true; }
   return false;
 }
@@ -761,10 +810,10 @@ function addHistoryEntry(who, delta, reason) {
 }
 
 function closePanels() {
-  ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','rewardsBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
+  ['authBox','keyBox','addBox','ptsBox','passBox','historyBox','tasksBox','rewardsBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
 }
 
-/* Rewards (one-time per current points) */
+/* Rewards & Brawl Pass */
 function getRewardState(pts) {
   var sorted = normalizeRewards(rewards);
   var unlocked = sorted.filter(function(r){ return pts >= r.pts; });
@@ -772,7 +821,64 @@ function getRewardState(pts) {
   for (var i = 0; i < sorted.length; i++) {
     if (pts < sorted[i].pts) { next = sorted[i]; break; }
   }
-  return { unlocked: unlocked, next: next };
+  return { sorted: sorted, unlocked: unlocked, next: next };
+}
+
+function openKidPass(idx) {
+  var k = kids[idx];
+  if (!k) return;
+  closePanels();
+  var sorted = normalizeRewards(rewards);
+  document.getElementById('passMonster').innerHTML = renderMonsterSVG(k, 'pass_' + idx);
+  document.getElementById('passTitle').textContent = 'ה-Pass של ' + k.name;
+
+  var state = getRewardState(k.pts);
+  var maxGoal = sorted.length ? sorted[sorted.length - 1].pts : 200;
+  document.getElementById('passXpPill').textContent = 'XP ' + k.pts + ' / ' + maxGoal;
+
+  var track = document.getElementById('passTrack');
+  track.innerHTML = '';
+  if (!sorted.length) {
+    track.innerHTML = '<div style="padding:20px;font-weight:800">אין עדיין צ׳ופרים מוגדרים.</div>';
+    document.getElementById('passBox').style.display = 'block';
+    return;
+  }
+
+  var prevPts = 0;
+  sorted.forEach(function(r, i){
+    var unlocked = k.pts >= r.pts;
+    var isNext = !unlocked && (!state.next || state.next.id === r.id);
+    var segSpan = Math.max(1, r.pts - prevPts);
+    var segPct = unlocked ? 100 : Math.max(0, Math.min(100, Math.round(((k.pts - prevPts) / segSpan) * 100)));
+    prevPts = r.pts;
+
+    var node = document.createElement('div');
+    node.className = 'pass-node';
+
+    var card = document.createElement('div');
+    card.className = 'pass-card' + (unlocked ? ' unlocked' : '') + (isNext ? ' next-tier' : '');
+    card.innerHTML =
+      (unlocked ? '<span class="pass-check">✓</span>' : '<span class="pass-lock">🔒</span>') +
+      '<div class="pass-ico">' + r.e + '</div>' +
+      '<div class="pass-title">' + r.title + '</div>' +
+      '<div class="pass-sub">' + (unlocked ? 'נפתח!' : ('עוד ' + Math.max(0, r.pts - k.pts) + ' נק׳')) + '</div>';
+
+    var barWrap = document.createElement('div');
+    barWrap.className = 'pass-bar-wrap';
+    barWrap.innerHTML =
+      '<div class="pass-bar-line"><div class="pass-bar-fill" style="width:' + segPct + '%"></div></div>' +
+      '<div class="pass-tier-badge' + (unlocked ? ' unlocked' : '') + '">' + r.pts + '</div>';
+
+    node.appendChild(card);
+    node.appendChild(barWrap);
+    track.appendChild(node);
+  });
+
+  document.getElementById('passBox').style.display = 'block';
+}
+
+function openPassFromPts() {
+  if (typeof targetMode === 'number' && kids[targetMode]) openKidPass(targetMode);
 }
 
 function openRewardsBox() {
@@ -1079,6 +1185,7 @@ function openSumPts() {
   document.getElementById('dojoPtsBadge').textContent = kids.reduce(function(s,k){return s+k.pts;},0);
   document.getElementById('ptsTitle').textContent = 'סך הנקודות (משנה לכל הילדים)';
   document.getElementById('homeArtPickerWrap').style.display = '';
+  document.getElementById('dojoPassBtn').style.display = 'none';
   renderHomeArtPicker();
   document.getElementById('customNumIn').value = '';
   drawBehs();
@@ -1094,6 +1201,7 @@ function openKidPts(idx) {
   document.getElementById('dojoPtsBadge').textContent = k.pts;
   document.getElementById('ptsTitle').textContent = 'הענקת ניקוד עבור ' + k.name;
   document.getElementById('homeArtPickerWrap').style.display = 'none';
+  document.getElementById('dojoPassBtn').style.display = '';
   document.getElementById('customNumIn').value = '';
   drawBehs();
   document.getElementById('ptsBox').style.display = 'block';
@@ -1143,8 +1251,9 @@ function drawAll() {
   var area = document.getElementById('kidsArea'); area.innerHTML = '';
   kids.forEach(function(k, idx){
     var isNew = !!newlyAddedKidNames[k.name];
-    var card = document.createElement('div'); card.dataset.idx = idx; card.className = (isAdmin ? 'card' : 'card readonly') + (isNew ? ' kid-enter' : '');
-    if (isAdmin) card.onclick = function(){ openKidPts(idx); };
+    var card = document.createElement('div'); card.dataset.idx = idx;
+    card.className = (isAdmin ? 'card' : 'card readonly viewer-pass') + (isNew ? ' kid-enter' : '');
+    card.onclick = function(){ if (isAdmin) openKidPts(idx); else openKidPass(idx); };
     var pts = document.createElement('span'); pts.className = k.pts === 0 ? 'pts zero' : 'pts'; pts.textContent = k.pts; card.appendChild(pts);
     if (isAdmin) {
       var tools = document.createElement('div'); tools.className = 'card-tools';
