@@ -39,7 +39,7 @@ input:focus,select:focus{border-color:var(--brand)}
 
 /* Grid & Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:20px;padding:24px;max-width:1080px;margin:0 auto}
-.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 12px 16px;text-align:center;cursor:pointer;position:relative;min-height:185px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 12px 16px;text-align:center;cursor:pointer;position:relative;min-height:195px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-6px) scale(1.02);border-color:#60a5fa;box-shadow:0 18px 32px -12px rgba(37,99,235,.22)}
 .card:active{transform:scale(.96)}
 .card.readonly{cursor:default}
@@ -48,6 +48,9 @@ input:focus,select:focus{border-color:var(--brand)}
 .card-plus:hover{background:#dbeafe;border-color:#2563eb}
 .plus-txt{font-size:15px;font-weight:800;margin-top:6px}
 .kid-name{font-weight:800;font-size:17px;line-height:1.25;word-break:break-word;margin-top:6px}
+.reward-meta{margin-top:6px;font-size:11px;font-weight:700;color:var(--muted);line-height:1.35;max-width:100%}
+.reward-badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.reward-chip{background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:800}
 .pts{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:900;border-radius:999px;min-width:36px;height:36px;padding:0 8px;line-height:36px;font-size:14px;box-shadow:0 4px 10px rgba(22,163,74,.3)}
 .pts.zero{background:#94a3b8;box-shadow:none}
 .pts.bump{animation:ptsBump .45s cubic-bezier(.34,1.56,.64,1)}
@@ -159,7 +162,7 @@ body.is-admin .card.admin-only-card{display:flex}
 .card.kid-enter{animation:kidPopIn .75s cubic-bezier(.22,1,.36,1) both;border-color:#3b82f6}
 .new-pill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:10px;font-weight:800;padding:2px 9px;border-radius:999px;pointer-events:none}
 
-/* Tasks editor */
+/* Tasks & Rewards editor */
 .task-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .emoji-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:8px;margin-bottom:12px;max-height:180px;overflow-y:auto}
 .emoji-opt{border:2px solid transparent;background:var(--surface);border-radius:10px;font-size:22px;padding:5px 0;cursor:pointer;line-height:1.1}
@@ -170,6 +173,7 @@ body.is-admin .card.admin-only-card{display:flex}
 .task-row:last-child{border-bottom:none}
 .task-title{font-weight:700;font-size:14px;flex:1}
 .task-pts-pill{background:#dcfce7;color:#166534;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;direction:ltr}
+.reward-pts-pill{background:#fef3c7;color:#92400e;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;direction:ltr}
 .task-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer}
 
 /* History */
@@ -199,13 +203,14 @@ body.dark-mode .shop-discount-box{background:#231b42;border-color:#5b21b6}
 body.dark-mode .style-chip.sel{background:#1e3a8a;color:#bfdbfe}
 body.dark-mode .emoji-opt.sel{background:#78350f;border-color:#fbbf24}
 body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0 0 4px #60a5fa}
+body.dark-mode .reward-chip{background:#451a03;color:#fde68a;border-color:#92400e}
 
 @media (max-width:640px){
   .customizer-grid{grid-template-columns:1fr;text-align:center}
   .preview-box{position:static}
   .chip-row{justify-content:center}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
-  .card{min-height:152px;padding:14px 8px 12px;border-radius:18px}
+  .card{min-height:165px;padding:14px 8px 12px;border-radius:18px}
   .monster-wrap,.monster-svg{width:78px;height:78px}
   .emoji-picker{grid-template-columns:repeat(6,1fr)}
 }
@@ -221,8 +226,8 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
     <span id="syncStatus" class="sync-txt">ממתין לענן</span>
     <span id="roleBadge" class="role-badge viewer">צפייה בלבד</span>
     <button type="button" id="themeBtn" class="btn-sm" onclick="toggleTheme()">🌙 מצב לילה</button>
-    <button type="button" class="btn-sm" onclick="openShopBox()">🛒 חנות</button>
     <button type="button" class="btn-sm" onclick="openHistoryBox()">📜 היסטוריה</button>
+    <button type="button" class="btn-sm admin-only" onclick="openRewardsBox()">🎁 צ'ופרים</button>
     <button type="button" class="btn-sm admin-only" onclick="openTasksBox()">🛠️ עריכת משימות</button>
     <button type="button" id="authBtn" class="btn-sm" onclick="openAuthBox()">כניסת מנהל</button>
     <button type="button" id="logoutBtn" class="btn-sm admin-only" onclick="logoutAdmin()">יציאה למצב צפייה</button>
@@ -249,6 +254,20 @@ body.dark-mode .color-dot.sel{border-color:#fff;box-shadow:0 0 0 2px #0f172a,0 0
     <button type="button" class="btn" onclick="saveWriteKeyFromBox()">שמור</button>
   </div>
   <div id="keyMsg" class="msg"></div>
+</div>
+
+<div class="panel wide amber" id="rewardsBox">
+  <button type="button" class="panel-close" onclick="closePanels()">✕</button>
+  <h3 style="margin:0 0 6px">🎁 ניהול צ'ופרים (חד-פעמי לפי ניקוד נוכחי)</h3>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:8px">כשילד מגיע ליעד נקודות נוכחי, הצ'ופר נפתח עבורו (חד-פעמי).</div>
+  <div class="task-form">
+    <input type="text" id="rewardIconIn" value="🍽️" style="width:62px;text-align:center">
+    <input type="text" id="rewardTitleIn" placeholder="שם הצ'ופר (למשל: מסעדה, יום כיף)..." style="flex:2">
+    <input type="number" id="rewardPtsIn" placeholder="יעד נק׳" min="1" value="200" style="width:96px;text-align:center">
+    <button type="button" class="btn" onclick="addRewardNow()">הוסף צ'ופר</button>
+  </div>
+  <div id="rewardMsg" class="msg"></div>
+  <div class="task-list" id="rewardList"></div>
 </div>
 
 <div class="panel wide amber" id="tasksBox">
@@ -405,6 +424,7 @@ var CLOUD_CONFIG = {
 
 var WRITE_KEY_STORAGE = 'hb_admin_write_key_v1';
 var THEME_STORAGE = 'hb_theme_mode_v1';
+var CACHE_STORAGE = 'hb_cloud_cache_v1';
 var MAX_HISTORY_ITEMS = 100;
 
 var DEFAULT_BEHS = [
@@ -419,6 +439,11 @@ var DEFAULT_SHOP = [
   { id: 'snack', e: '🍿', name: 'חטיף לבחירה', cost: 5 },
   { id: 'screen', e: '📱', name: 'תוספת 30 דק׳ מסכים', cost: 10 },
   { id: 'treat', e: '🍦', name: 'גלידה / פינוק', cost: 8 }
+];
+
+var DEFAULT_REWARDS = [
+  { id: 'r_200', e: '🍽️', title: 'מסעדה', pts: 200 },
+  { id: 'r_500', e: '🎢', title: 'יום כיף', pts: 500 }
 ];
 
 var HOME_ARTS = ['🏠', '🏡', '🏰', '🛖'];
@@ -494,6 +519,7 @@ var HAT_STYLES = [
 var kids = [];
 var tasks = DEFAULT_BEHS.slice();
 var shopItems = DEFAULT_SHOP.slice();
+var rewards = DEFAULT_REWARDS.slice();
 var shopDiscountPct = 0;
 var homeArt = '🏠';
 var historyLog = [];
@@ -627,7 +653,7 @@ function launchConfetti() {
   requestAnimationFrame(tick);
 }
 
-/* Cloud & storage */
+/* Cloud & local cache */
 function isBinConfigured() { return CLOUD_CONFIG.enabled && CLOUD_CONFIG.binId && CLOUD_CONFIG.binId !== 'PUT_YOUR_BIN_ID_HERE'; }
 function getReadKey() { return (CLOUD_CONFIG.readKey && CLOUD_CONFIG.readKey !== 'PUT_YOUR_READ_KEY_HERE') ? CLOUD_CONFIG.readKey.trim() : ''; }
 function getWriteKey() { try { return (localStorage.getItem(WRITE_KEY_STORAGE) || '').trim(); } catch (e) { return ''; } }
@@ -635,12 +661,19 @@ function setWriteKey(val) { try { var c = (val || '').trim(); if (c) localStorag
 function setSyncStatus(t) { var el = document.getElementById('syncStatus'); if (el) el.textContent = t; }
 function getBinUrl() { return 'https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_CONFIG.binId.trim()); }
 
+function saveCache(rec) {
+  try { localStorage.setItem(CACHE_STORAGE, JSON.stringify(rec)); } catch (e) {}
+}
+function loadCache() {
+  try { var raw = localStorage.getItem(CACHE_STORAGE); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+
 function applyTheme(mode) { var isDark = mode === 'dark'; document.body.classList.toggle('dark-mode', isDark); var btn = document.getElementById('themeBtn'); if (btn) btn.textContent = isDark ? '☀️ מצב יום' : '🌙 מצב לילה'; }
 function toggleTheme() { var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark'; try { localStorage.setItem(THEME_STORAGE, next); } catch (e) {} applyTheme(next); }
 function initTheme() { var saved = ''; try { saved = localStorage.getItem(THEME_STORAGE) || ''; } catch (e) {} if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark'; applyTheme(saved === 'dark' ? 'dark' : 'light'); }
 
 function isEditingPanelOpen() {
-  var ids = ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','shopBox'];
+  var ids = ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','rewardsBox','shopBox'];
   for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.style.display === 'block') return true; }
   return false;
 }
@@ -650,37 +683,62 @@ function normalizeTasks(raw) {
   return raw.filter(function(x){ return x && x.t; }).map(function(x){ var p = parseInt(x.p, 10); return { e: x.e || '⭐', t: String(x.t), p: isNaN(p) || p <= 0 ? 1 : p }; });
 }
 
+function normalizeRewards(raw) {
+  if (!Array.isArray(raw)) return DEFAULT_REWARDS.slice();
+  return raw.filter(function(x){ return x && x.title && (parseInt(x.pts, 10) > 0); })
+    .map(function(x, i){ return { id: x.id || ('r_' + i + '_' + x.pts), e: x.e || '🎁', title: String(x.title), pts: parseInt(x.pts, 10) }; })
+    .sort(function(a, b){ return a.pts - b.pts; });
+}
+
+function applyRecord(rec) {
+  if (!rec || !Array.isArray(rec.kids)) return false;
+  var nextKids = rec.kids;
+  var nextHist = Array.isArray(rec.history) ? rec.history : [];
+  var nextTasks = Array.isArray(rec.tasks) ? normalizeTasks(rec.tasks) : tasks;
+  var nextShop = Array.isArray(rec.shopItems) ? rec.shopItems : DEFAULT_SHOP.slice();
+  var nextRewards = Array.isArray(rec.rewards) ? normalizeRewards(rec.rewards) : rewards;
+  var nextDisc = typeof rec.shopDiscountPct === 'number' ? rec.shopDiscountPct : 0;
+  var nextArt = HOME_ARTS.indexOf(rec.homeArt) >= 0 ? rec.homeArt : '🏠';
+  if (JSON.stringify(nextKids) !== JSON.stringify(kids) ||
+      JSON.stringify(nextHist) !== JSON.stringify(historyLog) ||
+      JSON.stringify(nextTasks) !== JSON.stringify(tasks) ||
+      JSON.stringify(nextShop) !== JSON.stringify(shopItems) ||
+      JSON.stringify(nextRewards) !== JSON.stringify(rewards) ||
+      nextDisc !== shopDiscountPct || nextArt !== homeArt) {
+    kids = nextKids; historyLog = nextHist; tasks = nextTasks; shopItems = nextShop; rewards = nextRewards; shopDiscountPct = nextDisc; homeArt = nextArt; drawAll();
+  }
+  return true;
+}
+
 function loadFromCloud(isBackground) {
   var rk = getReadKey();
   if (!isBinConfigured() || !rk) { setSyncStatus('חסר חיבור לענן'); return; }
   if (isBackground && (document.visibilityState === 'hidden' || isSaving || isEditingPanelOpen())) return;
-  if (!isBackground) setSyncStatus('מסנכרן מהענן...');
+  if (!isBackground) {
+    var cached = loadCache();
+    if (cached && applyRecord(cached)) setSyncStatus('נטען מקאש (מסנכרן...)');
+    else setSyncStatus('מסנכרן מהענן...');
+  }
   fetch(getBinUrl() + '/latest', { headers: { 'X-Access-Key': rk } })
     .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
     .then(function(data){
       if (isSaving || (isBackground && isEditingPanelOpen())) return;
       var rec = data && data.record ? data.record : data;
       if (rec && Array.isArray(rec.kids)) {
-        var nextKids = rec.kids;
-        var nextHist = Array.isArray(rec.history) ? rec.history : [];
-        var nextTasks = Array.isArray(rec.tasks) ? normalizeTasks(rec.tasks) : tasks;
-        var nextShop = Array.isArray(rec.shopItems) ? rec.shopItems : DEFAULT_SHOP.slice();
-        var nextDisc = typeof rec.shopDiscountPct === 'number' ? rec.shopDiscountPct : 0;
-        var nextArt = HOME_ARTS.indexOf(rec.homeArt) >= 0 ? rec.homeArt : '🏠';
-        if (JSON.stringify(nextKids) !== JSON.stringify(kids) ||
-            JSON.stringify(nextHist) !== JSON.stringify(historyLog) ||
-            JSON.stringify(nextTasks) !== JSON.stringify(tasks) ||
-            JSON.stringify(nextShop) !== JSON.stringify(shopItems) ||
-            nextDisc !== shopDiscountPct || nextArt !== homeArt) {
-          kids = nextKids; historyLog = nextHist; tasks = nextTasks; shopItems = nextShop; shopDiscountPct = nextDisc; homeArt = nextArt; drawAll();
-        }
+        saveCache(rec);
+        applyRecord(rec);
         setSyncStatus('מסונכרן עם הענן');
-      } else { kids = []; historyLog = []; tasks = DEFAULT_BEHS.slice(); shopItems = DEFAULT_SHOP.slice(); drawAll(); setSyncStatus('אין נתונים בענן'); }
+      } else { kids = []; historyLog = []; tasks = DEFAULT_BEHS.slice(); shopItems = DEFAULT_SHOP.slice(); rewards = DEFAULT_REWARDS.slice(); drawAll(); setSyncStatus('אין נתונים בענן'); }
     })
-    .catch(function(){ setSyncStatus('שגיאת חיבור לענן'); });
+    .catch(function(){
+      var hasCache = !!loadCache();
+      setSyncStatus(hasCache ? 'לא מקוון (DNS/רשת)' : 'שגיאת חיבור לענן');
+    });
 }
 
 function saveAll() {
+  var payload = { kids: kids, history: historyLog, tasks: tasks, shopItems: shopItems, rewards: rewards, shopDiscountPct: shopDiscountPct, homeArt: homeArt };
+  saveCache(payload);
   if (!isBinConfigured()) { setSyncStatus('חסר חיבור לענן'); return; }
   var wk = getWriteKey();
   if (!wk) { setSyncStatus('חסר מפתח כתיבה'); return; }
@@ -689,7 +747,7 @@ function saveAll() {
   fetch(getBinUrl(), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', 'X-Access-Key': wk },
-    body: JSON.stringify({ kids: kids, history: historyLog, tasks: tasks, shopItems: shopItems, shopDiscountPct: shopDiscountPct, homeArt: homeArt })
+    body: JSON.stringify(payload)
   })
   .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
   .then(function(){ isSaving = false; setSyncStatus('נשמר בענן'); })
@@ -703,7 +761,65 @@ function addHistoryEntry(who, delta, reason) {
 }
 
 function closePanels() {
-  ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
+  ['authBox','keyBox','addBox','ptsBox','historyBox','tasksBox','rewardsBox','shopBox'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
+}
+
+/* Rewards (one-time per current points) */
+function getRewardState(pts) {
+  var sorted = normalizeRewards(rewards);
+  var unlocked = sorted.filter(function(r){ return pts >= r.pts; });
+  var next = null;
+  for (var i = 0; i < sorted.length; i++) {
+    if (pts < sorted[i].pts) { next = sorted[i]; break; }
+  }
+  return { unlocked: unlocked, next: next };
+}
+
+function openRewardsBox() {
+  if (!isAdmin) return;
+  closePanels();
+  document.getElementById('rewardTitleIn').value = '';
+  document.getElementById('rewardPtsIn').value = '200';
+  document.getElementById('rewardMsg').textContent = '';
+  drawRewardList();
+  document.getElementById('rewardsBox').style.display = 'block';
+}
+
+function addRewardNow() {
+  if (!isAdmin) return;
+  var ico = (document.getElementById('rewardIconIn').value || '🎁').trim();
+  var title = document.getElementById('rewardTitleIn').value.trim();
+  var pts = parseInt(document.getElementById('rewardPtsIn').value, 10);
+  var msg = document.getElementById('rewardMsg');
+  if (!title || isNaN(pts) || pts <= 0) { msg.className = 'msg err'; msg.textContent = 'יש להזין שם ויעד נקודות חיובי'; return; }
+  rewards.push({ id: 'r_' + Date.now(), e: ico, title: title, pts: pts });
+  rewards = normalizeRewards(rewards);
+  document.getElementById('rewardTitleIn').value = '';
+  msg.className = 'msg ok'; msg.textContent = 'הצ׳ופר נוסף';
+  drawRewardList(); drawAll(); saveAll();
+}
+
+function delReward(idx) {
+  if (!isAdmin) return;
+  rewards.splice(idx, 1);
+  drawRewardList(); drawAll(); saveAll();
+}
+
+function drawRewardList() {
+  var list = document.getElementById('rewardList');
+  list.innerHTML = '';
+  rewards = normalizeRewards(rewards);
+  if (!rewards.length) { list.innerHTML = '<div class="hist-empty">אין צ׳ופרים מוגדרים.</div>'; return; }
+  rewards.forEach(function(r, idx){
+    var row = document.createElement('div');
+    row.className = 'task-row';
+    row.innerHTML = '<span class="task-title">' + r.e + ' ' + r.title + '</span><span class="reward-pts-pill">' + r.pts + ' נק׳</span>';
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'task-del'; del.textContent = 'הסר';
+    del.onclick = function(){ delReward(idx); };
+    row.appendChild(del);
+    list.appendChild(row);
+  });
 }
 
 /* Kid PIN helpers */
@@ -843,41 +959,23 @@ function drawShop() {
 
     if (isAdmin) {
       var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'shop-del-btn';
-      del.title = 'הסר פריט';
-      del.textContent = '✕';
+      del.type = 'button'; del.className = 'shop-del-btn'; del.title = 'הסר פריט'; del.textContent = '✕';
       del.onclick = function(e){ e.stopPropagation(); delShopItem(idx); };
       card.appendChild(del);
     }
 
-    var icoEl = document.createElement('div');
-    icoEl.style.fontSize = '40px';
-    icoEl.textContent = item.e;
-
-    var nameEl = document.createElement('div');
-    nameEl.style.fontWeight = '800';
-    nameEl.style.fontSize = '14px';
-    nameEl.textContent = item.name;
-
+    var icoEl = document.createElement('div'); icoEl.style.fontSize = '40px'; icoEl.textContent = item.e;
+    var nameEl = document.createElement('div'); nameEl.style.fontWeight = '800'; nameEl.style.fontSize = '14px'; nameEl.textContent = item.name;
     var priceEl = document.createElement('div');
-    if (shopDiscountPct > 0) {
-      priceEl.innerHTML = '<span class="shop-price-old">' + item.cost + '</span> <span class="shop-price-now">' + finalCost + ' נק׳ (-' + shopDiscountPct + '%)</span>';
-    } else {
-      priceEl.innerHTML = '<span class="shop-price-now">' + finalCost + ' נק׳</span>';
-    }
+    if (shopDiscountPct > 0) priceEl.innerHTML = '<span class="shop-price-old">' + item.cost + '</span> <span class="shop-price-now">' + finalCost + ' נק׳ (-' + shopDiscountPct + '%)</span>';
+    else priceEl.innerHTML = '<span class="shop-price-now">' + finalCost + ' נק׳</span>';
 
     var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'shop-buy-btn';
-    btn.textContent = 'קנה';
+    btn.type = 'button'; btn.className = 'shop-buy-btn'; btn.textContent = 'קנה';
     btn.disabled = !k || k.pts < finalCost;
     btn.onclick = function(){ buyShopItem(idx); };
 
-    card.appendChild(icoEl);
-    card.appendChild(nameEl);
-    card.appendChild(priceEl);
-    card.appendChild(btn);
+    card.appendChild(icoEl); card.appendChild(nameEl); card.appendChild(priceEl); card.appendChild(btn);
     list.appendChild(card);
   });
 }
@@ -967,9 +1065,7 @@ function renderHomeArtPicker() {
   box.innerHTML = '';
   HOME_ARTS.forEach(function(art){
     var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'style-chip' + (homeArt === art ? ' sel' : '');
-    b.textContent = art;
+    b.type = 'button'; b.className = 'style-chip' + (homeArt === art ? ' sel' : ''); b.textContent = art;
     b.onclick = function(){ homeArt = art; renderHomeArtPicker(); document.getElementById('dojoMonster').innerHTML = '<span class="hover-hero">' + homeArt + '</span>'; drawAll(); saveAll(); };
     box.appendChild(b);
   });
@@ -1007,11 +1103,31 @@ function applyPoints(delta, reason) {
   if (!isAdmin) return;
   var label = reason || (delta > 0 ? 'הוספה ידנית' : 'הורדה ידנית');
   var affectedIndices = [];
-  if (targetMode === 'ALL') { kids.forEach(function(k, i){ k.pts = Math.max(0, k.pts + delta); affectedIndices.push(i); }); addHistoryEntry('כל הילדים', delta, label); }
-  else if (typeof targetMode === 'number' && kids[targetMode]) { kids[targetMode].pts = Math.max(0, kids[targetMode].pts + delta); affectedIndices.push(targetMode); addHistoryEntry(kids[targetMode].name, delta, label); }
+  var unlockedNow = [];
+
+  if (targetMode === 'ALL') {
+    kids.forEach(function(k, i){
+      var prevUnlocked = getRewardState(k.pts).unlocked.map(function(r){ return r.id; });
+      k.pts = Math.max(0, k.pts + delta);
+      var nowUnlocked = getRewardState(k.pts).unlocked;
+      nowUnlocked.forEach(function(r){ if (prevUnlocked.indexOf(r.id) === -1) unlockedNow.push(k.name + ': ' + r.e + ' ' + r.title); });
+      affectedIndices.push(i);
+    });
+    addHistoryEntry('כל הילדים', delta, label);
+  } else if (typeof targetMode === 'number' && kids[targetMode]) {
+    var k = kids[targetMode];
+    var prevUnlocked = getRewardState(k.pts).unlocked.map(function(r){ return r.id; });
+    k.pts = Math.max(0, k.pts + delta);
+    var nowUnlocked = getRewardState(k.pts).unlocked;
+    nowUnlocked.forEach(function(r){ if (prevUnlocked.indexOf(r.id) === -1) unlockedNow.push(k.name + ': ' + r.e + ' ' + r.title); });
+    affectedIndices.push(targetMode);
+    addHistoryEntry(k.name, delta, label);
+  }
+
   closePanels(); drawAll();
   affectedIndices.forEach(function(idx){ var card = document.querySelector('#kidsArea .card[data-idx="' + idx + '"]'); if (card) { spawnDeltaBubble(card, delta); var badge = card.querySelector('.pts'); if (badge) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); } } });
-  if (delta > 0) launchConfetti();
+  if (delta > 0 || unlockedNow.length) launchConfetti();
+  if (unlockedNow.length) setSyncStatus('🎁 נפתח צ׳ופר: ' + unlockedNow.join(' | '));
   saveAll();
 }
 
@@ -1039,6 +1155,30 @@ function drawAll() {
     var wrap = document.createElement('div'); wrap.className = 'monster-wrap'; wrap.innerHTML = renderMonsterSVG(k, 'kid_' + idx);
     var nm = document.createElement('div'); nm.className = 'kid-name'; nm.textContent = k.name;
     card.appendChild(wrap); card.appendChild(nm);
+
+    var rState = getRewardState(k.pts);
+    if (rState.unlocked.length || rState.next) {
+      var meta = document.createElement('div');
+      meta.className = 'reward-meta';
+      if (rState.unlocked.length) {
+        var badges = document.createElement('div');
+        badges.className = 'reward-badges';
+        rState.unlocked.forEach(function(r){
+          var chip = document.createElement('span');
+          chip.className = 'reward-chip';
+          chip.textContent = r.e + ' ' + r.title;
+          badges.appendChild(chip);
+        });
+        meta.appendChild(badges);
+      }
+      if (rState.next) {
+        var nxt = document.createElement('div');
+        nxt.textContent = 'הבא: ' + rState.next.e + ' ' + rState.next.title + ' (' + rState.next.pts + ')';
+        meta.appendChild(nxt);
+      }
+      card.appendChild(meta);
+    }
+
     if (isNew) {
       var pill = document.createElement('span'); pill.className = 'new-pill'; pill.textContent = 'חדש!'; card.appendChild(pill);
       setTimeout(function(){ delete newlyAddedKidNames[k.name]; card.classList.remove('kid-enter'); if (pill.parentNode) pill.parentNode.removeChild(pill); }, 2600);
